@@ -1,6 +1,6 @@
 use std::io::{Read, Write};
 use std::net::TcpStream;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use am_auth::login::{parse_pasted_token, LoginError, LoginFlow};
 
@@ -11,6 +11,22 @@ fn port_of(url: &str) -> u16 {
 }
 fn nonce_of(url: &str) -> String {
     url.split("n=").nth(1).unwrap().to_string()
+}
+
+/// Espera hasta `max` a que el puerto deje de aceptar conexiones.
+/// tiny_http cierra el listener desde su hilo de `accept`, así que puede
+/// tardar unos milisegundos tras el `shutdown`.
+fn port_closes_within(port: u16, max: Duration) -> bool {
+    let deadline = Instant::now() + max;
+    loop {
+        if TcpStream::connect(("127.0.0.1", port)).is_err() {
+            return true;
+        }
+        if Instant::now() >= deadline {
+            return false;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
 }
 
 /// Devuelve (estado, cabeceras en minúsculas, cuerpo).
@@ -150,7 +166,10 @@ fn login_times_out() {
     let flow = LoginFlow::start(DEV, Duration::from_millis(200), &am_auth::login::LoginTexts::default()).unwrap();
     let port = port_of(&flow.url());
     assert!(matches!(flow.wait(), Err(LoginError::Timeout)));
-    assert!(TcpStream::connect(("127.0.0.1", port)).is_err());
+    assert!(
+        port_closes_within(port, Duration::from_secs(2)),
+        "the login server port is still open 2 s after the timeout"
+    );
 }
 
 #[test]
