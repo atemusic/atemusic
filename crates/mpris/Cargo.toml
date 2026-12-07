@@ -2,6 +2,7 @@
 name = "mpris"
 version = "0.1.0"
 edition = "2021"
+license = "MIT"
 
 [features]
 # Adaptador `MetadataSource` sobre `library` (carátulas y metadatos de pista).

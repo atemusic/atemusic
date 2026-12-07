@@ -5,3 +5,7 @@ measure.csv
 /dist
 .claude/
 home-debug.txt
+/AppDir
+*.AppImage
+squashfs-root/
+notes.md

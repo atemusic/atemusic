@@ -28,8 +28,8 @@ BIN_DST="$HOME/.local/bin/atemusic"
 DESKTOP_DST="$HOME/.local/share/applications/$APP_ID.desktop"
 ICON_DST="$HOME/.local/share/icons/hicolor/scalable/apps/$APP_ID.svg"
 
-MIN_GTK="4.24"
-MIN_ADW="1.10"
+MIN_GTK="4.14"
+MIN_ADW="1.5"
 
 refresh_caches() {
     if command -v update-desktop-database >/dev/null 2>&1; then
@@ -71,7 +71,7 @@ check_version() { # paquete mínimo etiqueta
     elif dpkg --compare-versions "$ver" ge "$2"; then
         good "$3 $ver (mínimo $2)"
     else
-        bad "$3 $ver, se necesita ≥ $2 (¿mismo Ubuntu que el equipo de origen?)"
+        bad "$3 $ver, se necesita ≥ $2 (la distribución es demasiado antigua)"
     fi
 }
 

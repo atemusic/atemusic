@@ -5,6 +5,7 @@
 pub mod app;
 pub mod artwork;
 pub mod bridge;
+pub mod desktop_install;
 pub mod language_store;
 pub mod listeners;
 pub mod login;

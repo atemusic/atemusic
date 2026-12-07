@@ -252,3 +252,8 @@ language-dialog-body = Choisissez la langue de l’interface.
 language-cancel = Annuler
 language-apply = Appliquer
 language-restart-toast = La langue changera au redémarrage d’atemusic
+
+install-done = atemusic a été ajouté au menu des applications.
+install-not-appimage = --install ne fonctionne que depuis l’AppImage. Si vous avez compilé atemusic, utilisez packaging/install.sh.
+install-failed = Impossible d’installer l’entrée de menu : { $detail }
+uninstall-done = atemusic a été retiré du menu des applications.

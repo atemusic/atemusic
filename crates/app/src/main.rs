@@ -2,6 +2,8 @@ use std::path::Path;
 use std::time::{Duration, Instant};
 
 use app::app::{App, Args, APP_ID};
+use app::desktop_install;
+use app::tr::{tr, tr_args, Arg};
 use app::measure::Sampler;
 use relm4::RelmApp;
 
@@ -18,6 +20,51 @@ fn start_measure(secs: u64) {
         print!("{}", sampler.summary());
         std::process::exit(0);
     });
+}
+
+/// `--install`: solo dentro de una AppImage (`$APPIMAGE`). Devuelve el código de salida.
+fn run_install() -> i32 {
+    let Some(appimage) = std::env::var_os("APPIMAGE").filter(|v| !v.is_empty()) else {
+        eprintln!("{}", tr("install-not-appimage"));
+        return 2;
+    };
+    let Some(home) = std::env::var_os("HOME") else {
+        eprintln!("{}", tr_args("install-failed", &[("detail", Arg::Str("HOME"))]));
+        return 1;
+    };
+    let home = Path::new(&home);
+    match desktop_install::install(home, Path::new(&appimage)) {
+        Ok(()) => {
+            // Refresca la caché del menú si la herramienta existe; sus errores no importan.
+            let _ = std::process::Command::new("update-desktop-database")
+                .arg(home.join(".local/share/applications"))
+                .status();
+            println!("{}", tr("install-done"));
+            0
+        }
+        Err(e) => {
+            eprintln!("{}", tr_args("install-failed", &[("detail", Arg::Str(&e.to_string()))]));
+            1
+        }
+    }
+}
+
+/// `--uninstall`: quita la entrada del menú y el icono.
+fn run_uninstall() -> i32 {
+    let Some(home) = std::env::var_os("HOME") else {
+        eprintln!("{}", tr_args("install-failed", &[("detail", Arg::Str("HOME"))]));
+        return 1;
+    };
+    match desktop_install::uninstall(Path::new(&home)) {
+        Ok(()) => {
+            println!("{}", tr("uninstall-done"));
+            0
+        }
+        Err(e) => {
+            eprintln!("{}", tr_args("install-failed", &[("detail", Arg::Str(&e.to_string()))]));
+            1
+        }
+    }
 }
 
 fn main() {
@@ -37,6 +84,12 @@ fn main() {
         .map(|h| app::language_store::startup_language(Path::new(&h)))
         .unwrap_or(i18n::Lang::En);
     i18n::init(lang);
+    if argv.iter().any(|a| a == "--install") {
+        std::process::exit(run_install());
+    }
+    if argv.iter().any(|a| a == "--uninstall") {
+        std::process::exit(run_uninstall());
+    }
     // GTK no debe ver nuestras opciones.
     let relm = RelmApp::new(APP_ID).with_args(vec![argv.first().cloned().unwrap_or_else(|| "atemusic".into())]);
     relm.run::<App>(Args { no_keyring });

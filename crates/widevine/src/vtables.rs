@@ -3,6 +3,7 @@
 //! `content_decryption_module.h` (Chromium, BSD) en el orden exacto de
 //! declaración. En x86_64 SysV, `this` es el primer argumento. Los destructores
 //! virtuales (protegidos) ocupan los dos últimos huecos de cada vtable.
+//! Aviso de licencia de Chromium: ver `THIRD_PARTY_NOTICES.md`.
 use crate::ffi::{InitDataType, Pattern, SessionType, SubsampleEntry};
 use std::os::raw::{c_char, c_void};
 

@@ -139,7 +139,7 @@ mod tests {
     fn recent_comes_first_and_empty_sections_are_hidden() {
         let vm = HomeVm::new(Some(vec![pl("a")]), Some(vec![sec("Mood", 2), sec("Vacía", 0), sec("Fitness", 1)]));
         let titles: Vec<String> = vm.sections().into_iter().map(|s| s.title).collect();
-        assert_eq!(titles, ["Recently Played", "Mood", "Fitness"]);
+        assert_eq!(titles, [tr("home-recently-played"), "Mood".to_string(), "Fitness".to_string()]);
         assert_eq!(vm.state(), PageState::Content);
     }
 

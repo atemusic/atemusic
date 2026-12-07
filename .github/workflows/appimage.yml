@@ -1,0 +1,57 @@
+name: AppImage
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: appimage-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  appimage:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgtk-4-dev libadwaita-1-dev libpipewire-0.3-dev libdbus-1-dev \
+            libclang-dev pkg-config libfuse2t64 desktop-file-utils file patchelf squashfs-tools
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test
+        run: cargo test --workspace
+
+      - name: Build AppImage
+        run: packaging/appimage.sh
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-$(date -u +%Y%m%d)-${GITHUB_SHA::7}"
+          TITLE="atemusic $(date -u +%Y-%m-%d)"
+          README="https://github.com/${GITHUB_REPOSITORY}#readme"
+          cat > notes.md <<EOT
+          **Requirements:** x86_64, a 2024-or-later distribution (Ubuntu 24.04, Debian 13, Fedora 40…), PipeWire, and Google Chrome installed (it provides the Widevine CDM).
+
+          **Use:** \`chmod +x atemusic-x86_64.AppImage && ./atemusic-x86_64.AppImage\`. Run it with \`--install\` to add it to the applications menu (\`--uninstall\` removes it).
+
+          **Requisitos:** x86_64, distribución de 2024 o posterior (Ubuntu 24.04, Debian 13, Fedora 40…), PipeWire y Google Chrome instalado (aporta el CDM Widevine).
+
+          **Uso:** \`chmod +x atemusic-x86_64.AppImage && ./atemusic-x86_64.AppImage\`. Con \`--install\` se añade al menú de aplicaciones (\`--uninstall\` lo quita).
+
+          Unofficial; not affiliated with Apple. See the [README](${README}).
+          EOT
+          sed -i 's/^          //' notes.md
+          gh release create "$TAG" atemusic-x86_64.AppImage \
+            --title "$TITLE" --notes-file notes.md --latest --target "$GITHUB_SHA"

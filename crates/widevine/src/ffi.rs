@@ -1,6 +1,7 @@
 //! Traducción propia a Rust de los tipos y funciones exportadas de
 //! `content_decryption_module.h` de Chromium (BSD). Las vtables C++ se
 //! añaden en la Tarea 6.
+//! Aviso de licencia de Chromium: ver `THIRD_PARTY_NOTICES.md`.
 #![allow(non_camel_case_types)]
 
 use std::os::raw::{c_char, c_int, c_void};
