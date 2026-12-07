@@ -32,6 +32,7 @@ pub mod recent;
 pub mod search;
 pub mod shell;
 pub mod sidebar;
+mod update;
 
 pub use ctx::{Ctx, UiCtx};
 pub use pages::Pages;
@@ -50,4 +51,5 @@ pub fn register_all(ctx: &Ctx) {
     player_bar::register(ctx);
     profile::register(ctx);
     queue::register(ctx);
+    update::register(ctx);
 }

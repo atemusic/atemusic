@@ -93,4 +93,10 @@ fn main() {
     // GTK no debe ver nuestras opciones.
     let relm = RelmApp::new(APP_ID).with_args(vec![argv.first().cloned().unwrap_or_else(|| "atemusic".into())]);
     relm.run::<App>(Args { no_keyring });
+    // Actualización instalada: la app ya se cerró con normalidad; se arranca la versión nueva.
+    if let Some(appimage) = app::update::take_relaunch() {
+        let err = app::update::exec_relaunch(&appimage);
+        eprintln!("no se pudo relanzar {}: {err}", appimage.display());
+        std::process::exit(1);
+    }
 }

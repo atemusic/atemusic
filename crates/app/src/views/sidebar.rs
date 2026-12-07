@@ -6,7 +6,7 @@ use am_api::{Artwork, UserProfile};
 use relm4::adw;
 use relm4::gtk::{self, gdk, prelude::*};
 
-use crate::tr::tr;
+use crate::tr::{tr, tr_args, Arg};
 use crate::vm::profile::{footer_text, FALLBACK_NAME};
 
 /// Icono de reserva de «Mis playlists» (sin carátula). Existe en Adwaita; el antiguo
@@ -135,6 +135,27 @@ pub struct Sidebar {
     footer: UserFooter,
 }
 
+/// Texto de la entrada «Actualizar a la versión X» del menú del usuario.
+pub fn update_label(version: &str) -> String {
+    tr_args("sidebar-update", &[("version", Arg::Str(version))])
+}
+
+/// Estilo del punto rojo de «hay actualización» sobre el avatar.
+const UPDATE_DOT_CSS: &str = ".update-dot { background-color: @error_color; border-radius: 5px; min-width: 10px; min-height: 10px; }";
+
+/// Registra el CSS del punto una sola vez para la pantalla por defecto.
+fn register_update_css() {
+    thread_local!(static DONE: Cell<bool> = const { Cell::new(false) });
+    if DONE.with(|d| d.replace(true)) {
+        return;
+    }
+    if let Some(display) = gdk::Display::default() {
+        let provider = gtk::CssProvider::new();
+        provider.load_from_string(UPDATE_DOT_CSS);
+        gtk::style_context_add_provider_for_display(&display, &provider, gtk::STYLE_PROVIDER_PRIORITY_APPLICATION);
+    }
+}
+
 /// Usuario al pie: avatar redondo, nombre y «@handle»; al pulsar, menú con «Acerca de», «Idioma» y «Cerrar sesión».
 #[derive(Clone)]
 struct UserFooter {
@@ -145,6 +166,9 @@ struct UserFooter {
     on_logout: Callback,
     on_about: Callback,
     on_language: Callback,
+    on_update: Callback,
+    update_dot: gtk::Box,
+    update_button: gtk::Button,
 }
 
 impl UserFooter {
@@ -156,13 +180,31 @@ impl UserFooter {
         texts.append(&name);
         texts.append(&handle);
         let row = gtk::Box::builder().orientation(gtk::Orientation::Horizontal).spacing(10).build();
-        row.append(&avatar);
+        // Punto rojo de «hay actualización» en la esquina superior derecha del avatar.
+        let update_dot = gtk::Box::builder().width_request(10).height_request(10).halign(gtk::Align::End).valign(gtk::Align::Start).css_classes(["update-dot"]).visible(false).build();
+        let overlay = gtk::Overlay::new();
+        overlay.set_child(Some(&avatar));
+        overlay.add_overlay(&update_dot);
+        row.append(&overlay);
         row.append(&texts);
         let on_logout: Callback = Rc::default();
         let on_about: Callback = Rc::default();
         let on_language: Callback = Rc::default();
+        let on_update: Callback = Rc::default();
         let popover = gtk::Popover::new();
         let menu = gtk::Box::builder().orientation(gtk::Orientation::Vertical).build();
+        // Entrada de actualización: la primera del menú, oculta hasta que haya versión nueva.
+        let update_button = gtk::Button::builder().css_classes(["flat"]).visible(false).build();
+        {
+            let (pop, handler) = (popover.clone(), on_update.clone());
+            update_button.connect_clicked(move |_| {
+                pop.popdown();
+                if let Some(f) = handler.borrow().as_ref() {
+                    f();
+                }
+            });
+        }
+        menu.append(&update_button);
         for (label, handler) in [(tr("sidebar-about"), on_about.clone()), (tr("language-menu"), on_language.clone()), (tr("sidebar-sign-out"), on_logout.clone())] {
             let b = gtk::Button::builder().label(label).css_classes(["flat"]).build();
             let pop = popover.clone();
@@ -180,9 +222,17 @@ impl UserFooter {
         button.set_margin_end(6);
         button.set_margin_top(6);
         button.set_margin_bottom(6);
-        let f = UserFooter { button, avatar, name, handle, on_logout, on_about, on_language };
+        let f = UserFooter { button, avatar, name, handle, on_logout, on_about, on_language, on_update, update_dot, update_button };
         f.set_profile(None);
         f
+    }
+
+    fn set_update_available(&self, version: Option<&str>) {
+        self.update_dot.set_visible(version.is_some());
+        self.update_button.set_visible(version.is_some());
+        if let Some(v) = version {
+            self.update_button.set_label(&update_label(v));
+        }
     }
 
     fn set_profile(&self, profile: Option<&UserProfile>) {
@@ -251,6 +301,7 @@ fn playlist_row(text: &str) -> (gtk::ListBoxRow, gtk::Picture) {
 
 impl Sidebar {
     pub fn new() -> Sidebar {
+        register_update_css();
         let list = gtk::ListBox::builder().css_classes(["navigation-sidebar"]).selection_mode(gtk::SelectionMode::Single).build();
         let ids: Rc<RefCell<Vec<Option<String>>>> = Rc::default();
         let on_select: Rc<RefCell<Option<SelectHandler>>> = Rc::default();
@@ -348,6 +399,15 @@ impl Sidebar {
         *self.footer.on_language.borrow_mut() = Some(Box::new(f));
     }
 
+    /// `Some(versión)`: punto rojo y entrada «Actualizar a la versión X»; `None`: los oculta.
+    pub fn set_update_available(&self, version: Option<&str>) {
+        self.footer.set_update_available(version);
+    }
+
+    pub fn connect_update(&self, f: impl Fn() + 'static) {
+        *self.footer.on_update.borrow_mut() = Some(Box::new(f));
+    }
+
     pub fn widget(&self) -> &gtk::ListBox {
         &self.list
     }
@@ -407,6 +467,11 @@ impl Default for Sidebar {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn update_label_contains_version() {
+        assert!(update_label("build-20261207-ab12cd3").contains("build-20261207-ab12cd3"));
+    }
 
     #[test]
     fn ids_table_is_stable_and_unique() {

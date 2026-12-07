@@ -28,6 +28,11 @@ jobs:
 
       - uses: Swatinem/rust-cache@v2
 
+      - name: Compute build tag
+        run: |
+          DAY="$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d)"
+          echo "ATEMUSIC_BUILD_TAG=build-${DAY}-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
       - name: Test
         run: cargo test --workspace
 
@@ -38,8 +43,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="build-$(date -u +%Y%m%d)-${GITHUB_SHA::7}"
-          TITLE="atemusic $(date -u +%Y-%m-%d)"
+          TAG="$ATEMUSIC_BUILD_TAG"
+          # Idempotente: si la release ya existe (reintento del workflow), no se vuelve a crear.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "La release $TAG ya existe; nada que publicar."
+            exit 0
+          fi
+          DAY="$(echo "$TAG" | cut -d- -f2)"
+          TITLE="atemusic ${DAY:0:4}-${DAY:4:2}-${DAY:6:2}"
           README="https://github.com/${GITHUB_REPOSITORY}#readme"
           cat > notes.md <<EOT
           **Requirements:** x86_64, a 2024-or-later distribution (Ubuntu 24.04, Debian 13, Fedora 40…), PipeWire, and Google Chrome installed (it provides the Widevine CDM).

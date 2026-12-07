@@ -17,7 +17,7 @@ pub fn register(ctx: &Ctx) {
         let about = adw::AboutDialog::builder()
             .application_name("atemusic")
             .comments(tr("app-description"))
-            .version(env!("CARGO_PKG_VERSION"))
+            .version(crate::build_info::display_version(&crate::build_info::current()))
             .build();
         about.present(Some(&window));
     });

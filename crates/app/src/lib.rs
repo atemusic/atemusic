@@ -5,6 +5,7 @@
 pub mod app;
 pub mod artwork;
 pub mod bridge;
+pub mod build_info;
 pub mod desktop_install;
 pub mod language_store;
 pub mod listeners;
@@ -14,6 +15,7 @@ pub mod mpris_meta;
 pub mod runtime;
 pub mod shutdown;
 pub mod tr;
+pub mod update;
 pub mod user_error;
 pub mod volume_store;
 pub mod views;
