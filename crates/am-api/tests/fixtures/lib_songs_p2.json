@@ -1,0 +1,1 @@
+{"data":[{"id":"i.bbb","type":"library-songs","attributes":{"name":"Dos","artistName":"A","albumName":"X","durationInMillis":2000,"playParams":{"id":"i.bbb","kind":"song"}}}],"next":"/v1/me/library/songs?limit=100&offset=100"}

@@ -1,0 +1,7 @@
+[
+ {"stationuuid":"c55785b4-c22d-11e8-aaf2-52543be04c81","name":"  Nectarine demoscene radio ","url":"http://nectarine.shakeme.info:8000/nectarine","url_resolved":"http://nectarine.shakeme.info:8000/nectarine","homepage":"https://scenestream.net/demovibes/","favicon":"https://scenestream.net//static/no_favicon.ico","codec":"MP3","bitrate":192,"countrycode":"","hls":0},
+ {"stationuuid":"9610945e-0601-11e8-ae97-52543be04c81","name":"Nectarine Demoscene Radio","url":"http://nectarine.from-de.com/necta192","url_resolved":"","homepage":"https://www.scenemusic.net/demovibes/","favicon":"","codec":"MP3","bitrate":0,"countrycode":"DE","hls":0},
+ {"stationuuid":"b7e65ebb-3673-48db-96d5-2d754e32a2d2","name":"Nectarine Demoscene Radio","url":"https://scenestream.io/opus","url_resolved":"https://scenestream.io/opus","homepage":"https://scenestream.net/demovibes/","favicon":"","codec":"OGG","bitrate":0,"countrycode":"DE","hls":0},
+ {"stationuuid":"abb9c666-6f7d-11e9-af37-52543be04c81","name":"Nectarine demoscene radio","url":"http://scenestream.io/necta48.aac","url_resolved":"http://scenestream.io/necta48.aac","homepage":"https://scenestream.net/demovibes/streams/","favicon":"","codec":"AAC+","bitrate":48,"countrycode":"","hls":0},
+ {"stationuuid":"11111111-2222-3333-4444-555555555555","name":"Ejemplo HLS","url":"https://example.com/live/master.m3u8","url_resolved":"https://example.com/live/master.m3u8","homepage":"","favicon":"","codec":"AAC","bitrate":128,"countrycode":"ES","hls":1}
+]

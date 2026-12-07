@@ -1,0 +1,5 @@
+{"data":[
+{"id":"ra.1000001","type":"stations","attributes":{"name":"Estación de prueba","isLive":false,"kind":"artist"}},
+{"id":"ra.1000002","type":"stations","attributes":{"name":"Radio en directo","isLive":true,"kind":"streaming"}},
+{"id":"1440783617","type":"albums","attributes":{"name":"Disco","artistName":"Artista","trackCount":3}}
+]}

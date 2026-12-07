@@ -1,0 +1,20 @@
+//! View-models puros (sin GTK). Cada tarea añade el suyo en su propio fichero.
+pub mod actions;
+pub mod browse;
+pub mod detail;
+pub mod follows;
+pub mod home;
+pub mod library;
+pub mod media;
+pub mod net_error;
+pub mod onboarding;
+pub mod player;
+pub mod podcast_detail;
+pub mod radio;
+pub mod profile;
+pub mod progress;
+pub mod playlist_picker;
+pub mod recent;
+pub mod search;
+pub mod station;
+pub mod session;

@@ -1,0 +1,7 @@
+target/
+.env
+spike-dump/
+measure.csv
+/dist
+.claude/
+home-debug.txt

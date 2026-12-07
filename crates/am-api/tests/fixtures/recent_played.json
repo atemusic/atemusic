@@ -1,0 +1,5 @@
+{"data":[
+{"id":"1440783617","type":"albums","href":"/v1/catalog/es/albums/1440783617","attributes":{"name":"Nevermind","artistName":"Nirvana","trackCount":13,"releaseDate":"1991-09-24","artwork":{"width":1200,"height":1200,"url":"https://is1-ssl.mzstatic.com/image/{w}x{h}bb.jpg"},"playParams":{"id":"1440783617","kind":"album"}}},
+{"id":"pl.u-abc","type":"playlists","attributes":{"name":"Chill","curatorName":"Apple Music","description":{"standard":"Relax"}}},
+{"id":"ra.978194965","type":"stations","attributes":{"name":"Nirvana Station"}}
+]}

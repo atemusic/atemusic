@@ -1,0 +1,18 @@
+[package]
+name = "apple-source"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+am-api = { path = "../am-api" }
+player = { path = "../player" }
+widevine = { path = "../widevine" }
+async-trait = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+tokio = { version = "1", features = ["rt", "sync", "macros"] }
+url = "2"
+
+[dev-dependencies]
+am-auth = { path = "../am-auth" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tempfile = "3"

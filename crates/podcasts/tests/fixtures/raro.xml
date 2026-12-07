@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Programa Raro</title>
+    <description><![CDATA[<p>Sobre el <b>programa</b></p>]]></description>
+    <image><url>https://example.com/fallback.png</url></image>
+    <item>
+      <title>Sin guid</title>
+      <pubDate>Fri, 05 Jan 2024 10:00:00 +0000</pubDate>
+      <itunes:duration>1800</itunes:duration>
+      <description><![CDATA[<p>Hola &amp; <b>adiós</b></p>
+        <p>otra   línea</p>]]></description>
+      <enclosure url="https://example.com/noguid.mp3" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Sin duración</title>
+      <guid>r-2</guid>
+      <pubDate>Thu, 04 Jan 2024 10:00:00 +0000</pubDate>
+      <enclosure url="https://example.com/nodur.mp3" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Con MM:SS</title>
+      <guid>r-3</guid>
+      <pubDate>Wed, 03 Jan 2024 10:00:00 +0000</pubDate>
+      <itunes:duration>5:30</itunes:duration>
+      <enclosure url="https://example.com/mmss.mp3" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Con 3600</title>
+      <guid>r-4</guid>
+      <pubDate>Tue, 02 Jan 2024 10:00:00 +0000</pubDate>
+      <itunes:duration>3600</itunes:duration>
+      <enclosure url="https://example.com/3600.mp3" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Sin enclosure</title>
+      <guid>r-5</guid>
+      <pubDate>Mon, 01 Jan 2024 10:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Fecha basura</title>
+      <guid>r-6</guid>
+      <pubDate>no es una fecha</pubDate>
+      <enclosure url="https://example.com/basura.mp3" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

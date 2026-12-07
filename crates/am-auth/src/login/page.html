@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<!-- "origin": Apple valida el origen del opener al devolver el token; sin Referer el flujo
+     de authorize no sabe a quién responder. Solo se envía http://127.0.0.1:<puerto>, sin ruta ni
+     el nonce de la query, así que el nonce no se filtra. -->
+<meta name="referrer" content="origin">
+<title>__TITLE__</title>
+<style>body{font:16px system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem}#err{color:#b00020}</style>
+</head>
+<body>
+<h1>atemusic</h1>
+<p id="msg"></p>
+<p><button id="signin" type="button" hidden></button></p>
+<p id="err"></p>
+<script type="application/json" id="cfg">__CFG__</script>
+<script src="https://js-cdn.music.apple.com/musickit/v3/musickit.js" data-web-components async></script>
+<script src="/login.js"></script>
+</body>
+</html>

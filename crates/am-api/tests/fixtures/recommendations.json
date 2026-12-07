@@ -1,0 +1,38 @@
+{
+  "data": [
+    {
+      "id": "rec-1", "type": "personal-recommendation",
+      "attributes": {"title": {"stringForDisplay": "Hecho para ti"}, "kind": "music-recommendations"},
+      "relationships": {"contents": {"data": [
+        {"id": "pl.u-aaa", "type": "playlists", "attributes": {"name": "Mezcla de favoritos", "curatorName": "Apple Music"}},
+        {"id": "1000001", "type": "albums", "attributes": {"name": "Album Uno", "artistName": "Artista A", "trackCount": 10}},
+        {"id": "ra.1", "type": "stations", "attributes": {"name": "Estación"}}
+      ]}}
+    },
+    {
+      "id": "rec-2", "type": "personal-recommendation",
+      "attributes": {"title": "Título plano"},
+      "relationships": {"contents": {"data": [
+        {"id": "1000002", "type": "albums", "attributes": {"name": "Album Dos", "artistName": "Artista B", "trackCount": 8}}
+      ]}}
+    },
+    {
+      "id": "rec-3", "type": "personal-recommendation",
+      "attributes": {},
+      "relationships": {"contents": {"data": [
+        {"id": "1000003", "type": "albums", "attributes": {"name": "Album Tres", "artistName": "Artista C", "trackCount": 9}}
+      ]}}
+    },
+    {
+      "id": "rec-4", "type": "personal-recommendation",
+      "attributes": {"title": {"stringForDisplay": "Solo estaciones"}},
+      "relationships": {"contents": {"data": [
+        {"id": "ra.2", "type": "stations", "attributes": {"name": "Otra"}}
+      ]}}
+    },
+    {
+      "id": "rec-5", "type": "personal-recommendation",
+      "attributes": {"title": {"stringForDisplay": "Sin relationships"}}
+    }
+  ]
+}

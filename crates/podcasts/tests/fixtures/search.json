@@ -1,0 +1,5 @@
+{"resultCount":3,"results":[
+{"collectionId":1,"collectionName":"Uno","artistName":"Autora","feedUrl":"https://a.example/feed.xml","artworkUrl600":"https://a.example/600.jpg","artworkUrl100":"https://a.example/100.jpg"},
+{"collectionId":2,"collectionName":"Sin feed","artistName":"X","artworkUrl100":"https://b.example/100.jpg"},
+{"collectionId":3,"collectionName":"Tres","artistName":"Autor","feedUrl":"https://c.example/feed.xml","artworkUrl100":"https://c.example/100.jpg"}
+]}

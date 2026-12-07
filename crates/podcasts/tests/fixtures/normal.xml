@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Programa Normal</title>
+    <description>Un programa de prueba</description>
+    <itunes:author>Ana Autora</itunes:author>
+    <itunes:image href="https://example.com/cover.jpg"/>
+    <item>
+      <title>Episodio uno</title>
+      <guid>g-1</guid>
+      <pubDate>Mon, 01 Jan 2024 10:00:00 +0000</pubDate>
+      <itunes:duration>01:02:03</itunes:duration>
+      <description>Primero</description>
+      <enclosure url="https://example.com/1.mp3" type="audio/mpeg" length="123"/>
+    </item>
+    <item>
+      <title>Episodio tres</title>
+      <guid>g-3</guid>
+      <pubDate>Wed, 03 Jan 2024 10:00:00 GMT</pubDate>
+      <itunes:duration>00:30:00</itunes:duration>
+      <description>Tercero</description>
+      <enclosure url="https://example.com/3.mp3" type="audio/mpeg" length="123"/>
+    </item>
+    <item>
+      <title>Episodio dos</title>
+      <guid>g-2</guid>
+      <pubDate>Tue, 02 Jan 2024 10:00:00 +0200</pubDate>
+      <itunes:duration>00:45:10</itunes:duration>
+      <description>Segundo</description>
+      <enclosure url="https://example.com/2.mp3" type="audio/mpeg" length="123"/>
+    </item>
+  </channel>
+</rss>

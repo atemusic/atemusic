@@ -1,0 +1,20 @@
+[package]
+name = "player"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+pipewire = { version = "0.10.1", features = ["v0_3_49"] }
+symphonia = { version = "0.5", default-features = false, features = ["aac", "mp3"] }
+thiserror = "2.0.21"
+ringbuf = "0.4"
+url = "2"
+async-trait = "0.1"
+tokio = { version = "1", features = ["rt", "time"] }
+
+[features]
+# Expone los fakes de los tests (`player::test_support`) a otros crates.
+test-support = []
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "time"] }

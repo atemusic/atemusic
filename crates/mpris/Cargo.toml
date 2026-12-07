@@ -1,0 +1,21 @@
+[package]
+name = "mpris"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+# Adaptador `MetadataSource` sobre `library` (carátulas y metadatos de pista).
+library = ["dep:library", "dep:cache", "dep:url"]
+
+[dependencies]
+player = { path = "../player" }
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+tokio = { version = "1", features = ["rt", "sync"] }
+thiserror = "2"
+library = { path = "../library", optional = true }
+cache = { path = "../cache", optional = true }
+url = { version = "2", optional = true }
+
+[dev-dependencies]
+player = { path = "../player", features = ["test-support"] }
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "time", "macros", "sync"] }

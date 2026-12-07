@@ -1,0 +1,1004 @@
+{
+ "data": [
+  {
+   "id": "1101",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1101",
+   "attributes": {
+    "name": "Song 101",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255101,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1101",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1102",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1102",
+   "attributes": {
+    "name": "Song 102",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255102,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1102",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1103",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1103",
+   "attributes": {
+    "name": "Song 103",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255103,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1103",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1104",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1104",
+   "attributes": {
+    "name": "Song 104",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255104,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1104",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1105",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1105",
+   "attributes": {
+    "name": "Song 105",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255105,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1105",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1106",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1106",
+   "attributes": {
+    "name": "Song 106",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255106,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1106",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1107",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1107",
+   "attributes": {
+    "name": "Song 107",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255107,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1107",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1108",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1108",
+   "attributes": {
+    "name": "Song 108",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255108,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1108",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1109",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1109",
+   "attributes": {
+    "name": "Song 109",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255109,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1109",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1110",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1110",
+   "attributes": {
+    "name": "Song 110",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255110,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1110",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1111",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1111",
+   "attributes": {
+    "name": "Song 111",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255111,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1111",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1112",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1112",
+   "attributes": {
+    "name": "Song 112",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255112,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1112",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1113",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1113",
+   "attributes": {
+    "name": "Song 113",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255113,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1113",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1114",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1114",
+   "attributes": {
+    "name": "Song 114",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255114,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1114",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1115",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1115",
+   "attributes": {
+    "name": "Song 115",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255115,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1115",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1116",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1116",
+   "attributes": {
+    "name": "Song 116",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255116,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1116",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1117",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1117",
+   "attributes": {
+    "name": "Song 117",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255117,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1117",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1118",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1118",
+   "attributes": {
+    "name": "Song 118",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255118,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1118",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1119",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1119",
+   "attributes": {
+    "name": "Song 119",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255119,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1119",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1120",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1120",
+   "attributes": {
+    "name": "Song 120",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255120,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1120",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1121",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1121",
+   "attributes": {
+    "name": "Song 121",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255121,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1121",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1122",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1122",
+   "attributes": {
+    "name": "Song 122",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255122,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1122",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1123",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1123",
+   "attributes": {
+    "name": "Song 123",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255123,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1123",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1124",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1124",
+   "attributes": {
+    "name": "Song 124",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255124,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1124",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1125",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1125",
+   "attributes": {
+    "name": "Song 125",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255125,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1125",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1126",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1126",
+   "attributes": {
+    "name": "Song 126",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255126,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1126",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1127",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1127",
+   "attributes": {
+    "name": "Song 127",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255127,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1127",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1128",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1128",
+   "attributes": {
+    "name": "Song 128",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255128,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1128",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1129",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1129",
+   "attributes": {
+    "name": "Song 129",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255129,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1129",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1130",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1130",
+   "attributes": {
+    "name": "Song 130",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255130,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1130",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1131",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1131",
+   "attributes": {
+    "name": "Song 131",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255131,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1131",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1132",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1132",
+   "attributes": {
+    "name": "Song 132",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255132,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1132",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1133",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1133",
+   "attributes": {
+    "name": "Song 133",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255133,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1133",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1134",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1134",
+   "attributes": {
+    "name": "Song 134",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255134,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1134",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1135",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1135",
+   "attributes": {
+    "name": "Song 135",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255135,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1135",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1136",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1136",
+   "attributes": {
+    "name": "Song 136",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255136,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1136",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1137",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1137",
+   "attributes": {
+    "name": "Song 137",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255137,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1137",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1138",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1138",
+   "attributes": {
+    "name": "Song 138",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255138,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1138",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1139",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1139",
+   "attributes": {
+    "name": "Song 139",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255139,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1139",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1140",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1140",
+   "attributes": {
+    "name": "Song 140",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255140,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1140",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1141",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1141",
+   "attributes": {
+    "name": "Song 141",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255141,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1141",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1142",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1142",
+   "attributes": {
+    "name": "Song 142",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255142,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1142",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1143",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1143",
+   "attributes": {
+    "name": "Song 143",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255143,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1143",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1144",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1144",
+   "attributes": {
+    "name": "Song 144",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255144,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1144",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1145",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1145",
+   "attributes": {
+    "name": "Song 145",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255145,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1145",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1146",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1146",
+   "attributes": {
+    "name": "Song 146",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255146,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1146",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1147",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1147",
+   "attributes": {
+    "name": "Song 147",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255147,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1147",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1148",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1148",
+   "attributes": {
+    "name": "Song 148",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255148,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1148",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1149",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1149",
+   "attributes": {
+    "name": "Song 149",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255149,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1149",
+     "kind": "song"
+    }
+   }
+  },
+  {
+   "id": "1150",
+   "type": "songs",
+   "href": "/v1/catalog/us/songs/1150",
+   "attributes": {
+    "name": "Song 150",
+    "artistName": "AC/DC",
+    "albumName": "Back in Black",
+    "durationInMillis": 255150,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "playParams": {
+     "id": "1150",
+     "kind": "song"
+    }
+   }
+  }
+ ]
+}

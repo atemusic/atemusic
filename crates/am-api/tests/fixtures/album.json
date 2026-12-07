@@ -1,0 +1,88 @@
+{
+ "data": [
+  {
+   "id": "2001",
+   "type": "albums",
+   "attributes": {
+    "name": "Album 1",
+    "artistName": "AC/DC",
+    "trackCount": 10,
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    },
+    "releaseDate": "1980-07-25"
+   },
+   "relationships": {
+    "tracks": {
+     "data": [
+      {
+       "id": "1001",
+       "type": "songs",
+       "href": "/v1/catalog/us/songs/1001",
+       "attributes": {
+        "name": "Song 1",
+        "artistName": "AC/DC",
+        "albumName": "Back in Black",
+        "durationInMillis": 255001,
+        "artwork": {
+         "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+         "width": 3000,
+         "height": 3000
+        },
+        "trackNumber": 1,
+        "playParams": {
+         "id": "1001",
+         "kind": "song"
+        }
+       }
+      },
+      {
+       "id": "1002",
+       "type": "songs",
+       "href": "/v1/catalog/us/songs/1002",
+       "attributes": {
+        "name": "Song 2",
+        "artistName": "AC/DC",
+        "albumName": "Back in Black",
+        "durationInMillis": 255002,
+        "artwork": {
+         "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+         "width": 3000,
+         "height": 3000
+        },
+        "trackNumber": 2,
+        "playParams": {
+         "id": "1002",
+         "kind": "song"
+        }
+       }
+      },
+      {
+       "id": "1003",
+       "type": "songs",
+       "href": "/v1/catalog/us/songs/1003",
+       "attributes": {
+        "name": "Song 3",
+        "artistName": "AC/DC",
+        "albumName": "Back in Black",
+        "durationInMillis": 255003,
+        "artwork": {
+         "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+         "width": 3000,
+         "height": 3000
+        },
+        "trackNumber": 3,
+        "playParams": {
+         "id": "1003",
+         "kind": "song"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

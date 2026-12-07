@@ -1,0 +1,52 @@
+{
+ "data": [
+  {
+   "id": "3000",
+   "type": "artists",
+   "attributes": {
+    "name": "AC/DC",
+    "artwork": {
+     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+     "width": 3000,
+     "height": 3000
+    }
+   },
+   "relationships": {
+    "albums": {
+     "data": [
+      {
+       "id": "2001",
+       "type": "albums",
+       "attributes": {
+        "name": "Album 1",
+        "artistName": "AC/DC",
+        "trackCount": 10,
+        "artwork": {
+         "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+         "width": 3000,
+         "height": 3000
+        },
+        "releaseDate": "1980-07-25"
+       }
+      },
+      {
+       "id": "2002",
+       "type": "albums",
+       "attributes": {
+        "name": "Album 2",
+        "artistName": "AC/DC",
+        "trackCount": 10,
+        "artwork": {
+         "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+         "width": 3000,
+         "height": 3000
+        },
+        "releaseDate": "1980-07-25"
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

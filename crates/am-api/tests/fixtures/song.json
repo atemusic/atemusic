@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "id": "1001",
+      "type": "songs",
+      "href": "/v1/catalog/us/songs/1001",
+      "attributes": {
+        "name": "Song 1",
+        "artistName": "AC/DC",
+        "albumName": "Back in Black",
+        "durationInMillis": 255001,
+        "artwork": {
+          "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+          "width": 3000,
+          "height": 3000
+        },
+        "trackNumber": 1,
+        "playParams": {
+          "id": "1001",
+          "kind": "song"
+        }
+      }
+    }
+  ]
+}

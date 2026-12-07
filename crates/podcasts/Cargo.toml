@@ -1,0 +1,20 @@
+[package]
+name = "podcasts"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+http-source = { path = "../http-source" }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+quick-xml = "0.41"
+rusqlite = { version = "0.32", features = ["bundled"] }
+sha2 = "0.10"
+thiserror = "2"
+# Solo para fechas RFC 2822 (pubDate): `time` las parsea con tolerancia a «GMT»/«UT».
+time = { version = "0.3", default-features = false, features = ["parsing"] }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "io-util"] }

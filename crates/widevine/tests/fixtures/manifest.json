@@ -1,0 +1,9 @@
+{
+  "manifest_version": 2,
+  "name": "Widevine Content Decryption Module",
+  "version": "4.10.2830.0",
+  "x-cdm-module-versions": "4",
+  "x-cdm-interface-versions": "10,11",
+  "x-cdm-host-versions": "10,11",
+  "x-cdm-codecs": "vp8,vp09,avc1"
+}

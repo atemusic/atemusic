@@ -1,0 +1,5 @@
+{"next":"/v1/me/library/recently-added?limit=25&offset=25","data":[
+{"id":"l.AbC123","type":"library-albums","href":"/v1/me/library/albums/l.AbC123","attributes":{"name":"Nevermind","artistName":"Nirvana","trackCount":13,"artwork":{"width":1200,"height":1200,"url":"https://is1-ssl.mzstatic.com/image/{w}x{h}bb.jpg"},"playParams":{"id":"l.AbC123","kind":"album","isLibrary":true,"catalogId":"1440783617"}}},
+{"id":"p.XyZ789","type":"library-playlists","href":"/v1/me/library/playlists/p.XyZ789","attributes":{"name":"Road trip","canEdit":true,"hasCatalog":false,"playParams":{"id":"p.XyZ789","kind":"playlist","isLibrary":true}}},
+{"id":"i.song1","type":"library-songs","attributes":{"name":"Suelta"}}
+]}

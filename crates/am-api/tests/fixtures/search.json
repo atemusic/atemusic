@@ -1,0 +1,115 @@
+{
+ "results": {
+  "songs": {
+   "data": [
+    {
+     "id": "1001",
+     "type": "songs",
+     "href": "/v1/catalog/us/songs/1001",
+     "attributes": {
+      "name": "Song 1",
+      "artistName": "AC/DC",
+      "albumName": "Back in Black",
+      "durationInMillis": 255001,
+      "artwork": {
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+       "width": 3000,
+       "height": 3000
+      },
+      "trackNumber": 1,
+      "playParams": {
+       "id": "1001",
+       "kind": "song"
+      }
+     }
+    },
+    {
+     "id": "1002",
+     "type": "songs",
+     "href": "/v1/catalog/us/songs/1002",
+     "attributes": {
+      "name": "Song 2",
+      "artistName": "AC/DC",
+      "albumName": "Back in Black",
+      "durationInMillis": 255002,
+      "artwork": {
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+       "width": 3000,
+       "height": 3000
+      }
+     }
+    }
+   ]
+  },
+  "albums": {
+   "data": [
+    {
+     "id": "2001",
+     "type": "albums",
+     "attributes": {
+      "name": "Album 1",
+      "artistName": "AC/DC",
+      "trackCount": 10,
+      "artwork": {
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+       "width": 3000,
+       "height": 3000
+      },
+      "releaseDate": "1980-07-25"
+     }
+    },
+    {
+     "id": "2002",
+     "type": "albums",
+     "attributes": {
+      "name": "Album 2",
+      "artistName": "AC/DC",
+      "trackCount": 10,
+      "artwork": {
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+       "width": 3000,
+       "height": 3000
+      },
+      "releaseDate": "1980-07-25"
+     }
+    }
+   ]
+  },
+  "artists": {
+   "data": [
+    {
+     "id": "3000",
+     "type": "artists",
+     "attributes": {
+      "name": "AC/DC",
+      "artwork": {
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+       "width": 3000,
+       "height": 3000
+      }
+     }
+    }
+   ]
+  },
+  "playlists": {
+   "data": [
+    {
+     "id": "pl.abc",
+     "type": "playlists",
+     "attributes": {
+      "name": "Rock Classics",
+      "curatorName": "Apple Music Rock",
+      "description": {
+       "standard": "Los clásicos."
+      },
+      "artwork": {
+       "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/abc/{w}x{h}bb.jpg",
+       "width": 3000,
+       "height": 3000
+      }
+     }
+    }
+   ]
+  }
+ }
+}

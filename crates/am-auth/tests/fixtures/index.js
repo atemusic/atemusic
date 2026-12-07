@@ -1,0 +1,1 @@
+var cfg={developerToken:"eyJhbGciOiJFUzI1NiIsImtpZCI6IlgifQ.eyJpc3MiOiJYIiwiaWF0IjoxNzAwMDAwMDAwLCJleHAiOjE3MTUwMDAwMDB9.c2lnbmF0dXJl",other:1};

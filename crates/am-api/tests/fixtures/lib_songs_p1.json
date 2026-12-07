@@ -1,0 +1,1 @@
+{"data":[{"id":"i.aaa","type":"library-songs","attributes":{"name":"Uno","artistName":"A","albumName":"X","durationInMillis":1000,"playParams":{"id":"i.aaa","kind":"song","catalogId":"900"}}}],"next":"/v1/me/library/songs?limit=100&offset=100"}

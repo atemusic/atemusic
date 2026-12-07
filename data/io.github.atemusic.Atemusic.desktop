@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=atemusic
+GenericName=Music Player
+GenericName[es]=Reproductor de música
+GenericName[fr]=Lecteur de musique
+GenericName[de]=Musikplayer
+GenericName[ru]=Музыкальный проигрыватель
+GenericName[pt]=Reprodutor de música
+Comment=Native Apple Music player
+Comment[es]=Reproductor nativo de Apple Music
+Comment[fr]=Lecteur Apple Music natif
+Comment[de]=Nativer Apple-Music-Player
+Comment[ru]=Нативный проигрыватель Apple Music
+Comment[pt]=Reprodutor nativo do Apple Music
+Exec=atemusic
+Icon=io.github.atemusic.Atemusic
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupNotify=true
+StartupWMClass=io.github.atemusic.Atemusic
