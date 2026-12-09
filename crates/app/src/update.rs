@@ -254,6 +254,11 @@ pub fn request_relaunch(appimage: PathBuf) {
     *RELAUNCH.lock().unwrap_or_else(|e| e.into_inner()) = Some(appimage);
 }
 
+/// Indica, sin consumirla, si hay una petición de relanzado pendiente.
+pub fn relaunch_pending() -> bool {
+    RELAUNCH.lock().unwrap_or_else(|e| e.into_inner()).is_some()
+}
+
 /// Recoge (y consume) la petición de relanzado, si la hay.
 pub fn take_relaunch() -> Option<PathBuf> {
     RELAUNCH.lock().unwrap_or_else(|e| e.into_inner()).take()
@@ -546,9 +551,14 @@ mod tests {
     }
 
     #[test]
-    fn relaunch_request_is_taken_once() {
+    fn relaunch_request_is_peeked_then_taken_once() {
+        // RELAUNCH es global: un único test para que no se pisen en paralelo.
+        assert!(!relaunch_pending());
         request_relaunch("/x/app.AppImage".into());
+        assert!(relaunch_pending());
+        assert!(relaunch_pending(), "mirar no consume");
         assert_eq!(take_relaunch(), Some(PathBuf::from("/x/app.AppImage")));
+        assert!(!relaunch_pending());
         assert_eq!(take_relaunch(), None);
     }
 }

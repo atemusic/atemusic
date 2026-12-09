@@ -73,8 +73,9 @@ pub enum CloseAction {
 }
 
 /// Con bandeja disponible cerrar la ventana la oculta; sin ella, cierra la app.
-pub fn close_action(tray_available: bool) -> CloseAction {
-    if tray_available { CloseAction::HideToTray } else { CloseAction::Quit }
+/// Si hay un relanzado pendiente (actualización), siempre se cierra para poder relanzar.
+pub fn close_action(tray_available: bool, relaunch_pending: bool) -> CloseAction {
+    if tray_available && !relaunch_pending { CloseAction::HideToTray } else { CloseAction::Quit }
 }
 
 #[cfg(test)]
@@ -140,7 +141,13 @@ mod tests {
 
     #[test]
     fn close_action_depends_on_tray() {
-        assert_eq!(close_action(true), CloseAction::HideToTray);
-        assert_eq!(close_action(false), CloseAction::Quit);
+        assert_eq!(close_action(true, false), CloseAction::HideToTray);
+        assert_eq!(close_action(false, false), CloseAction::Quit);
+    }
+
+    #[test]
+    fn close_action_quits_when_relaunch_pending_even_with_tray() {
+        assert_eq!(close_action(true, true), CloseAction::Quit);
+        assert_eq!(close_action(false, true), CloseAction::Quit);
     }
 }

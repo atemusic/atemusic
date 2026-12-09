@@ -262,7 +262,10 @@ impl SimpleComponent for App {
                 self.show_login();
             }
             Msg::ReloginDismissed => self.relogin_prompted = false,
-            Msg::CloseRequested => match close_action(self.tray_available.load(Ordering::Relaxed)) {
+            Msg::CloseRequested => match close_action(
+                self.tray_available.load(Ordering::Relaxed),
+                crate::update::relaunch_pending(),
+            ) {
                 // Solo se oculta la ventana: el motor y MPRIS siguen en marcha.
                 CloseAction::HideToTray => self.shell.window.set_visible(false),
                 CloseAction::Quit => self.close(),
