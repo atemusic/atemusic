@@ -35,10 +35,7 @@ fn run_install() -> i32 {
     let home = Path::new(&home);
     match desktop_install::install(home, Path::new(&appimage)) {
         Ok(()) => {
-            // Refresca la caché del menú si la herramienta existe; sus errores no importan.
-            let _ = std::process::Command::new("update-desktop-database")
-                .arg(home.join(".local/share/applications"))
-                .status();
+            refresh_caches(home);
             println!("{}", tr("install-done"));
             0
         }
@@ -78,9 +75,19 @@ fn auto_install() {
         return;
     }
     if let Ok(true) = desktop_install::ensure_installed(Path::new(&home), Path::new(&appimage)) {
-        let _ = std::process::Command::new("update-desktop-database")
-            .arg(Path::new(&home).join(".local/share/applications"))
-            .status();
+        refresh_caches(Path::new(&home));
+    }
+}
+
+/// Refresca las cachés del menú y de iconos del usuario si las herramientas existen; sus errores no importan.
+/// Una `icon-theme.cache` vieja haría que GTK/GNOME no vieran los iconos nuevos (rueda dentada).
+fn refresh_caches(home: &Path) {
+    let _ = std::process::Command::new("update-desktop-database")
+        .arg(home.join(".local/share/applications"))
+        .status();
+    let theme = home.join(".local/share/icons/hicolor");
+    if theme.join("icon-theme.cache").exists() {
+        let _ = std::process::Command::new("gtk-update-icon-cache").args(["-q", "-t", "-f"]).arg(&theme).status();
     }
 }
 
