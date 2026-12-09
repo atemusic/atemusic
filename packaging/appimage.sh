@@ -51,12 +51,21 @@ export LINUXDEPLOY_OUTPUT_VERSION=
     --executable "$STRIPPED/atemusic" \
     --desktop-file "data/$APP_ID.desktop" \
     --icon-file "data/icons/hicolor/scalable/apps/$APP_ID.svg" \
+    --icon-file "data/icons/hicolor/48x48/apps/$APP_ID.png" \
+    --icon-file "data/icons/hicolor/64x64/apps/$APP_ID.png" \
+    --icon-file "data/icons/hicolor/128x128/apps/$APP_ID.png" \
+    --icon-file "data/icons/hicolor/256x256/apps/$APP_ID.png" \
+    --icon-file "data/icons/hicolor/512x512/apps/$APP_ID.png" \
     --exclude-library 'libpipewire-0.3.so*' \
     --plugin gtk
 
 # libadwaita gestiona el tema, y el backend gráfico lo elige GTK (Wayland, X11 o Broadway): que el hook no los fuerce.
 HOOK="$(ls AppDir/apprun-hooks/linuxdeploy-plugin-gtk.sh)"
 sed -i "/GTK_THEME/d;/GDK_BACKEND/d" "$HOOK"
+
+# .DirIcon (icono del propio fichero AppImage en el gestor de archivos) debe ser un PNG, no el SVG.
+cp "data/icons/hicolor/256x256/apps/$APP_ID.png" AppDir/.DirIcon.tmp && mv -f AppDir/.DirIcon.tmp AppDir/.DirIcon
+cp "data/icons/hicolor/256x256/apps/$APP_ID.png" "AppDir/$APP_ID.png"
 
 "$CACHE/linuxdeploy-x86_64.AppImage" --appdir AppDir --output appimage
 [ -f atemusic-x86_64.AppImage ] || mv ./*.AppImage atemusic-x86_64.AppImage
