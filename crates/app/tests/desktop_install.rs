@@ -62,3 +62,19 @@ fn uninstall_borra_y_es_idempotente() {
     assert!(!home.path().join(ICON).exists());
     uninstall(home.path()).unwrap();
 }
+
+#[test]
+fn ensure_installed_instala_una_vez_y_respeta_uninstall() {
+    use app::desktop_install::ensure_installed;
+    let home = tempfile::tempdir().unwrap();
+    let img = Path::new("/a/b.AppImage");
+    assert!(ensure_installed(home.path(), img).unwrap());
+    assert!(home.path().join(DESKTOP).is_file());
+    assert!(!ensure_installed(home.path(), img).unwrap(), "ya instalado");
+    assert!(ensure_installed(home.path(), Path::new("/c/d.AppImage")).unwrap(), "ruta movida");
+    uninstall(home.path()).unwrap();
+    assert!(!ensure_installed(home.path(), img).unwrap(), "tras --uninstall no reinstala");
+    assert!(!home.path().join(DESKTOP).exists());
+    install(home.path(), img).unwrap();
+    uninstall(home.path()).unwrap();
+}

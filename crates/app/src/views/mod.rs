@@ -32,7 +32,7 @@ pub mod recent;
 pub mod search;
 pub mod shell;
 pub mod sidebar;
-mod update;
+pub mod update;
 
 pub use ctx::{Ctx, UiCtx};
 pub use pages::Pages;

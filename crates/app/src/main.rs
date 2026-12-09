@@ -67,6 +67,23 @@ fn run_uninstall() -> i32 {
     }
 }
 
+/// Primer arranque desde la AppImage: crea la entrada de menú y el icono (ver `desktop_install::ensure_installed`).
+/// Solo si es la AppImage propia (build de CI y ejecutable dentro del `$APPDIR` montado); los fallos se ignoran.
+fn auto_install() {
+    let (Some(appimage), Some(home)) = (std::env::var_os("APPIMAGE"), std::env::var_os("HOME")) else { return };
+    let appdir = std::env::var_os("APPDIR").map(std::path::PathBuf::from);
+    let Ok(exe) = std::env::current_exe() else { return };
+    let has_tag = app::build_info::current().tag.is_some();
+    if !app::views::update::is_own_appimage(Path::new(&appimage), appdir.as_deref(), &exe, has_tag) {
+        return;
+    }
+    if let Ok(true) = desktop_install::ensure_installed(Path::new(&home), Path::new(&appimage)) {
+        let _ = std::process::Command::new("update-desktop-database")
+            .arg(Path::new(&home).join(".local/share/applications"))
+            .status();
+    }
+}
+
 fn main() {
     let argv: Vec<String> = std::env::args().collect();
     let no_keyring = argv.iter().any(|a| a == "--no-keyring");
@@ -90,6 +107,7 @@ fn main() {
     if argv.iter().any(|a| a == "--uninstall") {
         std::process::exit(run_uninstall());
     }
+    auto_install();
     // GTK no debe ver nuestras opciones.
     let relm = RelmApp::new(APP_ID).with_args(vec![argv.first().cloned().unwrap_or_else(|| "atemusic".into())]);
     relm.run::<App>(Args { no_keyring });
