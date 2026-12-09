@@ -2,7 +2,7 @@
 #![allow(dead_code)]
 
 use mpris::{IdOnly, MetadataSource, MprisServer, TrackInfo};
-use player::engine::{Command, Engine, EngineHandle, Event, PlaybackState};
+use player::engine::{Command, Engine, EngineHandle, Event, PlaybackState, RepeatMode};
 use player::test_support::fakes::{FakeSink, FakeSource, Probe, TrackSpec};
 use std::io::{BufRead, BufReader};
 use std::process::{Child, Command as Proc, Stdio};
@@ -314,5 +314,63 @@ mod futures_util_free {
         )
         .await
         .expect("timeout esperando señal")
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn loop_status_and_shuffle_follow_snapshot() {
+    let f = fixture().await;
+    let p = f.proxy(PLAYER).await;
+    assert_eq!(p.get_property::<String>("LoopStatus").await.unwrap(), "None");
+    assert!(!p.get_property::<bool>("Shuffle").await.unwrap());
+    f.handle.send(Command::SetRepeat(RepeatMode::All));
+    f.handle.send(Command::SetShuffle(true));
+    f.pump("Shuffle", |e| matches!(e, Event::Shuffle(true)));
+    assert_eq!(p.get_property::<String>("LoopStatus").await.unwrap(), "Playlist");
+    assert!(p.get_property::<bool>("Shuffle").await.unwrap());
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn set_loop_status_and_shuffle_via_dbus() {
+    let f = fixture().await;
+    let p = f.proxy(PLAYER).await;
+    p.set_property("LoopStatus", "Track").await.unwrap();
+    f.pump("Repeat One", |e| matches!(e, Event::Repeat(RepeatMode::One)));
+    assert_eq!(f.handle.snapshot().repeat, RepeatMode::One);
+    p.set_property("Shuffle", true).await.unwrap();
+    f.pump("Shuffle", |e| matches!(e, Event::Shuffle(true)));
+    assert!(f.handle.snapshot().shuffle);
+    // Un valor desconocido se ignora.
+    let _ = p.set_property("LoopStatus", "Bogus").await;
+    assert_eq!(f.handle.snapshot().repeat, RepeatMode::One);
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn properties_changed_for_shuffle_and_loop_status() {
+    use futures_util_free::next_signal;
+    type Changed = (String, std::collections::HashMap<String, OwnedValue>, Vec<String>);
+    let f = fixture().await;
+    let props = f.proxy("org.freedesktop.DBus.Properties").await;
+    let mut stream = props.receive_signal("PropertiesChanged").await.unwrap();
+    f.handle.send(Command::SetShuffle(true));
+    f.pump("Shuffle", |e| matches!(e, Event::Shuffle(true)));
+    // Cada propiedad llega en su propia señal, sin refrescar el estado completo.
+    loop {
+        let m = next_signal(&mut stream).await;
+        let (_, changed, _): Changed = m.body().deserialize().unwrap();
+        if changed.contains_key("Shuffle") {
+            assert_eq!(changed.len(), 1, "{:?}", changed.keys().collect::<Vec<_>>());
+            break;
+        }
+    }
+    f.handle.send(Command::SetRepeat(RepeatMode::One));
+    f.pump("Repeat", |e| matches!(e, Event::Repeat(RepeatMode::One)));
+    loop {
+        let m = next_signal(&mut stream).await;
+        let (_, changed, _): Changed = m.body().deserialize().unwrap();
+        if changed.contains_key("LoopStatus") {
+            assert_eq!(changed.len(), 1, "{:?}", changed.keys().collect::<Vec<_>>());
+            break;
+        }
     }
 }

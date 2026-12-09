@@ -17,6 +17,7 @@ pub mod actions;
 pub mod art;
 pub mod detail;
 pub mod home;
+pub mod icon_button;
 pub mod language;
 pub mod library;
 pub mod onboarding;

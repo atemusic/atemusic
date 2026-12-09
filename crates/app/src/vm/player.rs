@@ -5,6 +5,7 @@ use std::time::Duration;
 
 use library::{Artwork, TrackMeta};
 use player::engine::{Command, EngineSnapshot, ErrorKind, Event, PlaybackState};
+use player::RepeatMode;
 
 use crate::vm::media::{kind_of, MediaKind};
 
@@ -27,6 +28,10 @@ pub struct PlayerVm {
     pub position: Duration,
     pub duration: Duration,
     pub volume: f32,
+    /// Modo aleatorio del motor.
+    pub shuffle: bool,
+    /// Modo de repetición del motor.
+    pub repeat: RepeatMode,
     queue: Vec<String>,
     index: Option<usize>,
     meta: HashMap<String, TrackMeta>,
@@ -47,6 +52,8 @@ impl Default for PlayerVm {
             position: Duration::ZERO,
             duration: Duration::ZERO,
             volume: 1.0,
+            shuffle: false,
+            repeat: RepeatMode::Off,
             queue: Vec::new(),
             index: None,
             meta: HashMap::new(),
@@ -89,6 +96,15 @@ impl SeekDebounce {
         } else {
             None
         }
+    }
+}
+
+/// Siguiente modo de repetición al pulsar el botón: Off → All → One → Off.
+pub fn next_repeat(m: RepeatMode) -> RepeatMode {
+    match m {
+        RepeatMode::Off => RepeatMode::All,
+        RepeatMode::All => RepeatMode::One,
+        RepeatMode::One => RepeatMode::Off,
     }
 }
 
@@ -151,6 +167,8 @@ impl PlayerVm {
                 self.position = Duration::ZERO;
             }
             Event::Volume(v) => self.volume = v.clamp(0.0, 1.0),
+            Event::Shuffle(on) => self.shuffle = *on,
+            Event::Repeat(m) => self.repeat = *m,
             Event::StreamTitle { id, title } => {
                 if self.current_id() == Some(id.as_str()) {
                     self.stream_title = Some(title.clone());
@@ -167,6 +185,8 @@ impl PlayerVm {
         self.position = s.position;
         self.duration = s.duration;
         self.volume = s.volume;
+        self.shuffle = s.shuffle;
+        self.repeat = s.repeat;
         self.live = s.live;
         self.prune_meta();
     }
@@ -432,6 +452,16 @@ impl PlayerVm {
     pub fn volume_step(&self, delta_pct: i32) -> Command {
         let n = (self.volume_pct() as i32 + delta_pct).clamp(0, 100);
         Command::SetVolume(n as f32 / 100.0)
+    }
+
+    /// Interruptor de aleatorio de la barra.
+    pub fn intent_toggle_shuffle(&self) -> Command {
+        Command::SetShuffle(!self.shuffle)
+    }
+
+    /// Botón de repetir de la barra: cicla el modo.
+    pub fn intent_cycle_repeat(&self) -> Command {
+        Command::SetRepeat(next_repeat(self.repeat))
     }
 
     pub fn play_queue(&self, ids: Vec<String>, start: usize) -> Command {

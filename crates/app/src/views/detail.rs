@@ -11,7 +11,8 @@ use relm4::adw::{self, prelude::*};
 use relm4::gtk::{self, gio, glib};
 
 use super::art;
-use crate::vm::library::art_px;
+use super::icon_button::{action_button, library_look, set_look, ActionStyle};
+use crate::vm::library::{art_px, shuffle_all};
 use super::library::{art_picture, card_grid, fill_store, song_list, watch, StatePages};
 use super::actions as act;
 use super::{playlist_picker, Ctx};
@@ -112,36 +113,52 @@ fn header(ctx: &Ctx, data: &DetailData) -> gtk::Box {
     let info = gtk::Box::builder().orientation(gtk::Orientation::Vertical).spacing(4).valign(gtk::Align::Center).hexpand(true).build();
     info.append(&gtk::Label::builder().label(&data.title).xalign(0.0).wrap(true).css_classes(["title-2"]).build());
     info.append(&gtk::Label::builder().label(&data.subtitle).xalign(0.0).wrap(true).css_classes(["dim-label"]).build());
-    let actions = gtk::FlowBox::builder().selection_mode(gtk::SelectionMode::None).homogeneous(false).max_children_per_line(4).column_spacing(6).row_spacing(6).build();
+    let actions = gtk::FlowBox::builder().selection_mode(gtk::SelectionMode::None).homogeneous(false).max_children_per_line(4).column_spacing(12).row_spacing(8).build();
 
     if matches!(data.body, DetailBody::Songs(_)) {
-        let play = gtk::Button::builder().label(tr("player-play")).css_classes(["suggested-action", "pill"]).sensitive(data.can_play()).build();
+        let (col, play) = action_button("media-playback-start-symbolic", &tr("player-play"), ActionStyle::Primary);
+        play.set_sensitive(data.can_play());
         let (c, cmd) = (ctx.clone(), data.play_command());
         play.connect_clicked(move |_| {
             if let Some(cmd) = cmd.clone() {
                 c.send(cmd);
             }
         });
-        actions.append(&play);
-        // El orden aleatorio no es objetivo de la v1.
-        actions.append(&gtk::Button::builder().label(tr("detail-shuffle")).sensitive(false).css_classes(["pill"]).build());
+        actions.append(&col);
+        let (col, shuffle) = action_button("media-playlist-shuffle-symbolic", &tr("detail-shuffle"), ActionStyle::Secondary);
+        shuffle.set_sensitive(data.can_play());
+        let (c, songs) = (ctx.clone(), data.songs().to_vec());
+        shuffle.connect_clicked(move |_| {
+            // Pista de inicio al azar entre las reproducibles (RandomState trae semilla del sistema).
+            use std::hash::{BuildHasher, Hasher};
+            let pick = std::collections::hash_map::RandomState::new().build_hasher().finish() as usize;
+            for cmd in shuffle_all(&songs, pick).unwrap_or_default() {
+                c.send(cmd);
+            }
+        });
+        actions.append(&col);
     }
     if let Some(add) = data.library_add.clone() {
-        let b = gtk::Button::builder().label(tr("action-add-to-library")).css_classes(["pill"]).build();
+        let (icon, key) = library_look(false);
+        let (col, b) = action_button(icon, &tr(key), ActionStyle::Secondary);
         let c = ctx.clone();
         b.connect_clicked(move |btn| {
             btn.set_sensitive(false);
             let btn = btn.clone();
-            act::add_to_library(&c, add.clone(), move |ok| btn.set_sensitive(!ok));
+            act::add_to_library(&c, add.clone(), move |ok| {
+                btn.set_sensitive(!ok);
+                let (icon, key) = library_look(ok);
+                set_look(&btn, icon, &tr(key));
+            });
         });
-        actions.append(&b);
+        actions.append(&col);
     }
     let ids = data.song_ids();
     if !ids.is_empty() {
-        let b = gtk::Button::builder().label(tr("action-add-to-playlist")).css_classes(["pill"]).build();
+        let (col, b) = action_button("atemusic-playlist-add-symbolic", &tr("action-add-to-playlist"), ActionStyle::Secondary);
         let c = ctx.clone();
         b.connect_clicked(move |_| playlist_picker::present(&c, ids.clone()));
-        actions.append(&b);
+        actions.append(&col);
     }
     info.append(&actions);
     row.append(&info);

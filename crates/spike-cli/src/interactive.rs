@@ -199,7 +199,7 @@ pub fn run(
                 }
                 Event::Volume(v) => view.volume = v,
                 Event::Seeked(_) => {}
-                Event::StreamTitle { .. } => {}
+                Event::StreamTitle { .. } | Event::Shuffle(_) | Event::Repeat(_) => {}
                 Event::EndOfQueue => {
                     say(tty, "fin de la cola");
                     break 'outer;

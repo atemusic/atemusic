@@ -9,6 +9,7 @@ use std::sync::{Arc, OnceLock};
 use library::Artwork;
 use mpris::MprisServer;
 use player::engine::{Command, Event};
+use player::RepeatMode;
 use relm4::gtk::{self, glib, prelude::*};
 
 use super::art::show_art;
@@ -40,6 +41,8 @@ struct Bar {
     play: gtk::Button,
     prev: gtk::Button,
     next: gtk::Button,
+    shuffle: gtk::Button,
+    repeat: gtk::Button,
     progress: gtk::Scale,
     time: gtk::Label,
     volume: gtk::Scale,
@@ -65,6 +68,12 @@ impl Bar {
         self.artist.set_label(&vm.artist());
         self.play.set_icon_name(if vm.is_playing() { "media-playback-pause-symbolic" } else { "media-playback-start-symbolic" });
         self.play.set_tooltip_text(Some(&if vm.is_playing() { tr("player-pause") } else { tr("player-play") }));
+        set_accent(&self.shuffle, vm.shuffle);
+        self.shuffle.set_tooltip_text(Some(&tr("player-shuffle")));
+        let (icon, key) = repeat_look(vm.repeat);
+        self.repeat.set_icon_name(icon);
+        self.repeat.set_tooltip_text(Some(&tr(key)));
+        set_accent(&self.repeat, vm.repeat != RepeatMode::Off);
         self.prev.set_sensitive(has);
         self.next.set_sensitive(has);
         self.progress.set_sensitive(has && vm.can_seek());
@@ -117,6 +126,25 @@ impl Bar {
     }
 }
 
+/// Icono y clave i18n del botón de repetir según el modo.
+pub fn repeat_look(m: RepeatMode) -> (&'static str, &'static str) {
+    match m {
+        RepeatMode::Off => ("media-playlist-repeat-symbolic", "player-repeat-off"),
+        RepeatMode::All => ("media-playlist-repeat-symbolic", "player-repeat-all"),
+        RepeatMode::One => ("media-playlist-repeat-song-symbolic", "player-repeat-one"),
+    }
+}
+
+/// Acento suave (color de acento del tema) cuando el modo está activo.
+fn set_accent(b: &gtk::Button, on: bool) {
+    if on {
+        b.add_css_class("accent");
+    } else {
+        b.remove_css_class("accent");
+    }
+    b.update_state(&[gtk::accessible::State::Pressed(if on { gtk::AccessibleTristate::True } else { gtk::AccessibleTristate::False })]);
+}
+
 fn icon_button(icon: &str, tip: &str) -> gtk::Button {
     let b = gtk::Button::from_icon_name(icon);
     b.set_tooltip_text(Some(tip));
@@ -150,10 +178,14 @@ pub fn register(ctx: &Ctx) {
     play.add_css_class("suggested-action");
     play.remove_css_class("flat");
     let next = icon_button("media-skip-forward-symbolic", &tr("player-next"));
+    let shuffle = icon_button("media-playlist-shuffle-symbolic", &tr("player-shuffle"));
+    let repeat = icon_button("media-playlist-repeat-symbolic", &tr("player-repeat-off"));
     let controls = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    controls.append(&shuffle);
     controls.append(&prev);
     controls.append(&play);
     controls.append(&next);
+    controls.append(&repeat);
 
     let time = gtk::Label::new(Some("0:00 / 0:00"));
     time.add_css_class("caption");
@@ -237,6 +269,8 @@ pub fn register(ctx: &Ctx) {
         play,
         prev,
         next,
+        shuffle,
+        repeat,
         progress,
         time,
         volume,
@@ -263,6 +297,16 @@ pub fn register(ctx: &Ctx) {
     let b = bar.clone();
     bar.next.connect_clicked(move |_| {
         let cmd = b.vm.borrow().next();
+        b.send(cmd);
+    });
+    let b = bar.clone();
+    bar.shuffle.connect_clicked(move |_| {
+        let cmd = b.vm.borrow().intent_toggle_shuffle();
+        b.send(cmd);
+    });
+    let b = bar.clone();
+    bar.repeat.connect_clicked(move |_| {
+        let cmd = b.vm.borrow().intent_cycle_repeat();
         b.send(cmd);
     });
     let b = bar.clone();
@@ -371,4 +415,16 @@ fn start_mpris(ctx: &Ctx) {
             s.on_event(ev);
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn repeat_look_por_modo() {
+        assert_eq!(repeat_look(RepeatMode::Off).0, "media-playlist-repeat-symbolic");
+        assert_eq!(repeat_look(RepeatMode::All), ("media-playlist-repeat-symbolic", "player-repeat-all"));
+        assert_eq!(repeat_look(RepeatMode::One), ("media-playlist-repeat-song-symbolic", "player-repeat-one"));
+    }
 }

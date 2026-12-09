@@ -330,9 +330,26 @@ impl App {
                 let last = crate::volume_store::load(&p);
                 crate::volume_store::VolumeSaver::new(p, last)
             });
+            // Ídem con aleatorio y repetir (se combinan los dos eventos en un solo fichero).
+            let modes = crate::runtime::saved_modes_path().map(|p| {
+                let last = crate::modes_store::load(&p);
+                (crate::modes_store::ModesSaver::new(p, last), std::cell::Cell::new(last.unwrap_or_default()))
+            });
             bridge::spawn_forward(rx, move |ev| {
                 if let (Some(s), player::engine::Event::Volume(v)) = (&saver, &ev) {
                     s.observe(*v);
+                }
+                if let Some((saver, cur)) = &modes {
+                    let mut m = cur.get();
+                    match &ev {
+                        player::engine::Event::Shuffle(on) => m.shuffle = *on,
+                        player::engine::Event::Repeat(r) => m.repeat = *r,
+                        _ => {}
+                    }
+                    if m != cur.get() {
+                        cur.set(m);
+                        saver.observe(m);
+                    }
                 }
                 c.dispatch(&ev)
             });

@@ -14,6 +14,15 @@ use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
+/// Modo de repetición: nada, toda la cola o la pista actual.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum RepeatMode {
+    #[default]
+    Off,
+    All,
+    One,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub enum Command {
     /// Sustituye la cola y empieza a reproducir en `start`.
@@ -27,6 +36,10 @@ pub enum Command {
     Previous,
     Seek(Duration),
     SetVolume(f32),
+    /// Activa o desactiva el aleatorio: la pista actual sigue y el resto de la cola se
+    /// reordena al azar; al desactivarlo vuelve el orden original.
+    SetShuffle(bool),
+    SetRepeat(RepeatMode),
     Enqueue(Vec<TrackId>),
     PlayNext(TrackId),
     /// Inserta en bloque, en orden, tras la pista actual (un solo `QueueChanged`). Sin pista
@@ -98,6 +111,10 @@ pub enum Event {
     Seeked(Duration),
     /// El volumen cambió (ya acotado a 0.0..=1.0).
     Volume(f32),
+    /// Estado del aleatorio (se emite en cada `SetShuffle`, aunque no cambie).
+    Shuffle(bool),
+    /// Modo de repetición (se emite en cada `SetRepeat`, aunque no cambie).
+    Repeat(RepeatMode),
 }
 
 /// Foto del estado del motor, para consultarla sin esperar eventos.
@@ -117,6 +134,8 @@ pub struct EngineSnapshot {
     /// La pista actual es en directo (sin duración ni seek).
     pub live: bool,
     pub volume: f32,
+    pub shuffle: bool,
+    pub repeat: RepeatMode,
 }
 
 impl Default for EngineSnapshot {
@@ -131,6 +150,8 @@ impl Default for EngineSnapshot {
             duration: Duration::ZERO,
             live: false,
             volume: 1.0,
+            shuffle: false,
+            repeat: RepeatMode::Off,
         }
     }
 }
@@ -161,6 +182,8 @@ pub struct EngineConfig {
     /// Tiempo sin que avance la salida (al escribir o al drenar el final de la cola)
     /// antes de pausar con un error.
     pub stall_timeout: Duration,
+    /// Semilla del mezclado (para tests deterministas); `None` = aleatoria.
+    pub shuffle_seed: Option<u64>,
 }
 
 impl Default for EngineConfig {
@@ -170,6 +193,7 @@ impl Default for EngineConfig {
             prefetch_lead: Duration::from_secs(20),
             position_interval: Duration::from_millis(500),
             stall_timeout: Duration::from_secs(2),
+            shuffle_seed: None,
         }
     }
 }

@@ -124,7 +124,14 @@ impl Player {
     }
     #[zbus(property)]
     fn loop_status(&self) -> String {
-        "None".into()
+        map::loop_status(self.engine.snapshot().repeat).into()
+    }
+    /// Los valores desconocidos se ignoran.
+    #[zbus(property)]
+    fn set_loop_status(&self, v: String) {
+        if let Some(m) = map::parse_loop_status(&v) {
+            self.engine.send(Command::SetRepeat(m));
+        }
     }
     #[zbus(property)]
     fn rate(&self) -> f64 {
@@ -135,7 +142,11 @@ impl Player {
     fn set_rate(&self, _rate: f64) {}
     #[zbus(property)]
     fn shuffle(&self) -> bool {
-        false
+        self.engine.snapshot().shuffle
+    }
+    #[zbus(property)]
+    fn set_shuffle(&self, v: bool) {
+        self.engine.send(Command::SetShuffle(v));
     }
     #[zbus(property)]
     fn metadata(&self) -> HashMap<String, OwnedValue> {
@@ -202,6 +213,8 @@ enum Notice {
     /// Cambió el estado, la pista, la cola o los metadatos.
     State,
     Volume,
+    Shuffle,
+    LoopStatus,
     Seeked(i64),
 }
 
@@ -218,6 +231,8 @@ async fn notify(iface: &InterfaceRef<Player>, n: Notice) -> zbus::Result<()> {
     match n {
         Notice::Seeked(p) => Player::seeked(em, p).await?,
         Notice::Volume => iface.get().await.volume_changed(em).await?,
+        Notice::Shuffle => iface.get().await.shuffle_changed(em).await?,
+        Notice::LoopStatus => iface.get().await.loop_status_changed(em).await?,
         Notice::State => {
             let p = iface.get().await;
             p.playback_status_changed(em).await?;
@@ -286,6 +301,8 @@ impl MprisServer {
         let n = match ev {
             Event::Seeked(d) => Notice::Seeked(map::micros(*d)),
             Event::Volume(_) => Notice::Volume,
+            Event::Shuffle(_) => Notice::Shuffle,
+            Event::Repeat(_) => Notice::LoopStatus,
             Event::State(_)
             | Event::TrackChanged { .. }
             | Event::QueueChanged(_)

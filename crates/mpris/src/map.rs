@@ -1,7 +1,7 @@
 //! Conversiones puras entre el estado del motor y los tipos de MPRIS.
 
 use crate::TrackInfo;
-use player::engine::{EngineSnapshot, PlaybackState};
+use player::engine::{EngineSnapshot, PlaybackState, RepeatMode};
 use zbus::zvariant::{ObjectPath, OwnedValue, Value};
 
 pub const NO_TRACK: &str = "/org/mpris/MediaPlayer2/TrackList/NoTrack";
@@ -11,6 +11,25 @@ pub fn playback_status(s: PlaybackState) -> &'static str {
         PlaybackState::Playing | PlaybackState::Buffering => "Playing",
         PlaybackState::Paused => "Paused",
         PlaybackState::Stopped => "Stopped",
+    }
+}
+
+/// `LoopStatus` de MPRIS para un modo de repetición.
+pub fn loop_status(m: RepeatMode) -> &'static str {
+    match m {
+        RepeatMode::Off => "None",
+        RepeatMode::All => "Playlist",
+        RepeatMode::One => "Track",
+    }
+}
+
+/// Inversa de `loop_status`; los valores desconocidos dan `None`.
+pub fn parse_loop_status(s: &str) -> Option<RepeatMode> {
+    match s {
+        "None" => Some(RepeatMode::Off),
+        "Playlist" => Some(RepeatMode::All),
+        "Track" => Some(RepeatMode::One),
+        _ => None,
     }
 }
 

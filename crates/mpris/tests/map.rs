@@ -15,6 +15,7 @@ fn snap() -> EngineSnapshot {
         duration: Duration::from_secs(3),
         volume: 1.0,
         live: false,
+        ..Default::default()
     }
 }
 
@@ -94,4 +95,22 @@ fn map_stream_title() {
     assert_eq!(out.title, "Artista - Canción");
     assert_eq!(out.artist, "Radio Uno");
     assert_eq!(out.album, "Radio");
+}
+
+#[test]
+fn loop_status_mapping() {
+    use player::engine::RepeatMode;
+    assert_eq!(loop_status(RepeatMode::Off), "None");
+    assert_eq!(loop_status(RepeatMode::All), "Playlist");
+    assert_eq!(loop_status(RepeatMode::One), "Track");
+}
+
+#[test]
+fn parse_loop_status_known_and_unknown() {
+    use player::engine::RepeatMode;
+    assert_eq!(parse_loop_status("None"), Some(RepeatMode::Off));
+    assert_eq!(parse_loop_status("Playlist"), Some(RepeatMode::All));
+    assert_eq!(parse_loop_status("Track"), Some(RepeatMode::One));
+    assert_eq!(parse_loop_status("Bogus"), None);
+    assert_eq!(parse_loop_status(""), None);
 }

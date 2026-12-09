@@ -121,6 +121,7 @@ fn state_volume_and_snapshot_sync() {
         duration: ms(60_000),
         live: false,
         volume: 0.7,
+        ..Default::default()
     };
     vm.apply_snapshot(&snap);
     assert_eq!(vm.current_id(), Some("q"));
@@ -353,4 +354,41 @@ fn remaining_after_current_counts_songs_ahead() {
     assert_eq!(vm.remaining_after_current(), 2);
     vm.apply(&Event::TrackChanged { index: 2, id: "c".into(), duration: ms(1), live: false });
     assert_eq!(vm.remaining_after_current(), 0);
+}
+
+#[test]
+fn repeat_cycles_off_all_one_off() {
+    use app::vm::player::next_repeat;
+    use player::RepeatMode::*;
+    assert_eq!(next_repeat(Off), All);
+    assert_eq!(next_repeat(All), One);
+    assert_eq!(next_repeat(One), Off);
+}
+
+#[test]
+fn modes_events_and_snapshot_are_stored() {
+    use player::RepeatMode;
+    let mut vm = PlayerVm::default();
+    assert!(!vm.shuffle);
+    assert_eq!(vm.repeat, RepeatMode::Off);
+    vm.apply(&Event::Shuffle(true));
+    vm.apply(&Event::Repeat(RepeatMode::One));
+    assert!(vm.shuffle);
+    assert_eq!(vm.repeat, RepeatMode::One);
+    let snap = EngineSnapshot { shuffle: false, repeat: RepeatMode::All, ..Default::default() };
+    vm.apply_snapshot(&snap);
+    assert!(!vm.shuffle);
+    assert_eq!(vm.repeat, RepeatMode::All);
+}
+
+#[test]
+fn mode_intents() {
+    use player::RepeatMode;
+    let mut vm = PlayerVm::default();
+    assert_eq!(vm.intent_toggle_shuffle(), Command::SetShuffle(true));
+    assert_eq!(vm.intent_cycle_repeat(), Command::SetRepeat(RepeatMode::All));
+    vm.apply(&Event::Shuffle(true));
+    vm.apply(&Event::Repeat(RepeatMode::One));
+    assert_eq!(vm.intent_toggle_shuffle(), Command::SetShuffle(false));
+    assert_eq!(vm.intent_cycle_repeat(), Command::SetRepeat(RepeatMode::Off));
 }

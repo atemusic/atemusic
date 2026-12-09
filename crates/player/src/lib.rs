@@ -3,6 +3,7 @@
 extern crate self as player;
 pub mod decode;
 pub mod engine;
+pub use engine::RepeatMode;
 pub mod fmp4;
 pub mod gapless;
 pub mod hls;

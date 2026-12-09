@@ -1,6 +1,6 @@
 use am_api::{Album, ApiError, Artwork, LibraryPlaylist, Song};
 use app::vm::detail::{DetailBody, DetailData, DetailRef};
-use app::vm::library::{play_all, play_id, queue_from, ListVm, LoadState};
+use app::vm::library::{shuffle_all, play_all, play_id, queue_from, ListVm, LoadState};
 use app::vm::playlist_picker::{outcome_message, PickerError, PickerRequest, PickerVm};
 use library::Update;
 use player::engine::Command;
@@ -169,4 +169,15 @@ fn art_px_follows_widget_size_and_scale() {
     assert_eq!(art_px(150, 2), 304);
     assert_eq!(art_px(128, 1), 128);
     assert_eq!(art_px(0, 0), 16);
+}
+
+#[test]
+fn shuffle_all_sets_mode_then_loads_random_playable_start() {
+    let songs = vec![song("i.1", Some("c.1"), true), song("i.3", Some("c.3"), false), song("i.4", Some("c.4"), true), song("i.5", None, true)];
+    let ids: Vec<String> = vec!["c.1".into(), "c.4".into(), "i.5".into()];
+    // `pick` indexa las reproducibles (módulo su número).
+    assert_eq!(shuffle_all(&songs, 1), Some(vec![Command::SetShuffle(true), Command::Load { queue: ids.clone(), start: 1 }]));
+    assert_eq!(shuffle_all(&songs, 5), Some(vec![Command::SetShuffle(true), Command::Load { queue: ids, start: 2 }]));
+    assert_eq!(shuffle_all(&[song("x", None, false)], 0), None);
+    assert_eq!(shuffle_all(&[], 0), None);
 }

@@ -18,6 +18,7 @@ pub mod tr;
 pub mod tray;
 pub mod update;
 pub mod user_error;
+pub mod modes_store;
 pub mod volume_store;
 pub mod views;
 pub mod vm;

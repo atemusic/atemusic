@@ -10,6 +10,7 @@ use relm4::adw::{self, prelude::*};
 use relm4::gtk::{self, glib, graphene};
 
 use super::art;
+use super::icon_button::{action_button, set_look, subscribe_look, ActionStyle};
 use super::library::art_picture;
 use crate::vm::library::art_px;
 use super::Ctx;
@@ -117,12 +118,8 @@ impl Page {
 
     fn update_subscribe(&self) {
         let sub = self.show.borrow().as_ref().is_some_and(|s| s.subscribed);
-        self.subscribe.set_label(&tr(if sub { "podcast-subscribed-check" } else { "podcast-subscribe" }));
-        if sub {
-            self.subscribe.remove_css_class("suggested-action");
-        } else {
-            self.subscribe.add_css_class("suggested-action");
-        }
+        let (icon, key) = subscribe_look(sub);
+        set_look(&self.subscribe, icon, &tr(key));
     }
 
     /// Lee programa, episodios y progreso del almacén (en `rt`) y repinta.
@@ -369,7 +366,11 @@ pub fn open(ctx: &Ctx, show: ShowRef) {
     let author = gtk::Label::builder().xalign(0.0).wrap(true).css_classes(["dim-label"]).build();
     let desc = gtk::Label::builder().xalign(0.0).wrap(true).lines(3).ellipsize(gtk::pango::EllipsizeMode::End).build();
     let more = gtk::ToggleButton::builder().label(tr("common-more")).css_classes(["flat"]).halign(gtk::Align::Start).visible(false).build();
-    let subscribe = gtk::Button::builder().label(tr("podcast-subscribe")).css_classes(["pill", "suggested-action"]).halign(gtk::Align::Start).build();
+    let (subscribe_col, subscribe) = {
+        let (icon, key) = subscribe_look(false);
+        action_button(icon, &tr(key), ActionStyle::Secondary)
+    };
+    subscribe_col.set_halign(gtk::Align::Start);
     let all = gtk::ToggleButton::builder().label(tr("podcast-filter-all")).build();
     let unplayed = gtk::ToggleButton::builder().label(tr("podcast-filter-unplayed")).group(&all).active(true).build();
     let model = gtk::StringList::new(&[]);
@@ -384,7 +385,7 @@ pub fn open(ctx: &Ctx, show: ShowRef) {
     let menu = new_menu(&list);
 
     let info = gtk::Box::builder().orientation(gtk::Orientation::Vertical).spacing(4).valign(gtk::Align::Center).hexpand(true).build();
-    for w in [title.upcast_ref::<gtk::Widget>(), author.upcast_ref(), desc.upcast_ref(), more.upcast_ref(), subscribe.upcast_ref()] {
+    for w in [title.upcast_ref::<gtk::Widget>(), author.upcast_ref(), desc.upcast_ref(), more.upcast_ref(), subscribe_col.upcast_ref()] {
         info.append(w);
     }
     let head = gtk::Box::builder().spacing(16).margin_top(12).margin_bottom(12).margin_start(16).margin_end(16).build();

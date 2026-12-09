@@ -63,6 +63,16 @@ fn volume_file(home: &Path) -> PathBuf {
     data_dir(home).join("volume")
 }
 
+/// Fichero de los modos aleatorio/repetir guardados (ver `modes_store`).
+fn modes_file(home: &Path) -> PathBuf {
+    data_dir(home).join("modes")
+}
+
+/// Ruta del fichero de modos guardados, si hay `HOME`.
+pub fn saved_modes_path() -> Option<PathBuf> {
+    home_dir().ok().map(|h| modes_file(&h))
+}
+
 /// Ruta del fichero del volumen guardado, si hay `HOME`.
 pub fn saved_volume_path() -> Option<PathBuf> {
     home_dir().ok().map(|h| volume_file(&h))
@@ -175,6 +185,11 @@ impl Services {
                     // El eco `Event::Volume` del motor sincroniza el slider; no se guarda el 1.0 inicial.
                     if let Some(v) = crate::volume_store::load(&volume_file(&home)) {
                         engine.0.send(Command::SetVolume(v));
+                    }
+                    // Igual con aleatorio y repetir: los ecos `Shuffle`/`Repeat` sincronizan la barra.
+                    if let Some(m) = crate::modes_store::load(&modes_file(&home)) {
+                        engine.0.send(Command::SetShuffle(m.shuffle));
+                        engine.0.send(Command::SetRepeat(m.repeat));
                     }
                     (Some(engine), None, None)
                 }

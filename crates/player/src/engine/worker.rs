@@ -5,7 +5,7 @@
 //! (que como mucho espera el buffer de ~500 ms y el atasco de 2 s).
 
 use super::queue::Queue;
-use super::{Command, EngineConfig, EngineError, ErrorKind, Event, Live, PlaybackState, Shared};
+use super::{Command, EngineConfig, EngineError, ErrorKind, Event, Live, PlaybackState, RepeatMode, Shared};
 use crate::decode::AudioDecoder;
 use crate::gapless::{trim_params, Trimmer};
 use crate::output::OutputError;
@@ -26,6 +26,26 @@ const PREROLL_FRAMES: u64 = 2048;
 const PREVIOUS_RESTART: Duration = Duration::from_secs(3);
 /// Cada cuánto se sondea el sink cuando se espera a que consuma.
 const FAST_POLL: Duration = Duration::from_millis(5);
+
+/// Siguiente pista en la reproducción continua (sin intervención del usuario) según el
+/// modo. `One` repite la misma salvo en directo (no tiene fin); `All` da la vuelta.
+pub(crate) fn follow(repeat: RepeatMode, live: bool, cur: u64, next: Option<u64>, first: Option<u64>) -> Option<u64> {
+    match repeat {
+        RepeatMode::One if !live => Some(cur),
+        RepeatMode::All => next.or(first),
+        _ => next,
+    }
+}
+
+/// Número pseudoaleatorio en `0..n` (xorshift64*); suficiente para mezclar una cola.
+fn xorshift(state: &mut u64, n: usize) -> usize {
+    let mut x = *state;
+    x ^= x >> 12;
+    x ^= x << 25;
+    x ^= x >> 27;
+    *state = x;
+    (x.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 11) as usize % n.max(1)
+}
 
 pub(crate) enum Msg {
     Cmd(Command),
@@ -329,6 +349,9 @@ pub(crate) struct Worker {
     epoch: u64,
     next_pos: Instant,
     stop_index: usize,
+    shuffle: bool,
+    repeat: RepeatMode,
+    rng: u64,
 }
 
 impl Worker {
@@ -347,6 +370,11 @@ impl Worker {
     ) -> Worker {
         let mut sink = sink;
         sink.set_interrupt(stop);
+        let rng = cfg.shuffle_seed.unwrap_or_else(|| {
+            std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map_or(1, |d| d.as_nanos() as u64)
+        }) | 1;
         let backoff: Arc<[Duration]> = Arc::from(cfg.backoff.to_vec());
         Worker {
             rx,
@@ -377,6 +405,9 @@ impl Worker {
             epoch: 0,
             next_pos: Instant::now(),
             stop_index: 0,
+            shuffle: false,
+            repeat: RepeatMode::Off,
+            rng,
         }
     }
 
@@ -536,13 +567,20 @@ impl Worker {
     fn load(&mut self, queue: Vec<TrackId>, start: usize, position: Duration) {
         self.teardown();
         self.queue.set(queue);
+        let mut i = start.min(self.queue.len().saturating_sub(1));
+        if self.shuffle {
+            // La pista de `start` queda la primera y el resto se mezcla.
+            self.queue.begin_shuffle();
+            self.queue.move_item(i, 0);
+            i = 0;
+            self.shuffle_queue_from(1);
+        }
         self.queue_changed();
         if self.queue.len() == 0 {
             self.set_state(PlaybackState::Stopped);
             return;
         }
         self.unpause();
-        let i = start.min(self.queue.len() - 1);
         if let Some(q) = self.queue.qid_at(i) {
             self.start_new_at(q, position);
         }
@@ -586,6 +624,14 @@ impl Worker {
                 self.snap(|s| s.volume = v);
                 self.emit(Event::Volume(v));
             }
+            Command::SetShuffle(on) => self.set_shuffle(on),
+            Command::SetRepeat(r) => {
+                self.repeat = r;
+                self.snap(|s| s.repeat = r);
+                self.emit(Event::Repeat(r));
+                // La precarga y lo ya encolado deben seguir el modo nuevo.
+                self.revalidate();
+            }
             Command::Enqueue(ids) => {
                 self.queue.enqueue(ids);
                 self.queue_edited();
@@ -611,7 +657,7 @@ impl Worker {
                 self.queue.remove(i);
                 self.queue_changed();
                 if Some(qid) == self.cur {
-                    match self.queue.qid_at(i) {
+                    match self.queue.qid_at(i).or_else(|| self.wrap_start()) {
                         Some(q) => self.start_new(q),
                         None => self.end_of_queue(),
                     }
@@ -632,6 +678,98 @@ impl Worker {
             }
             Command::Shutdown => {}
         }
+    }
+
+    fn shuffle_queue_from(&mut self, start: usize) {
+        let mut st = self.rng;
+        self.queue.shuffle_from(start, &mut |n| xorshift(&mut st, n));
+        self.rng = st;
+    }
+
+    fn set_shuffle(&mut self, on: bool) {
+        if on != self.shuffle {
+            self.shuffle = on;
+            if on {
+                // Lo anterior y la cadena ya encolada (gapless) quedan; se mezcla lo que sigue.
+                let at = self
+                    .tail
+                    .or(self.cur)
+                    .and_then(|q| self.queue.index_of(q))
+                    .map_or(0, |i| i + 1);
+                self.shuffle_queue_from(at);
+            } else {
+                self.queue.unshuffle();
+            }
+            self.snap(|s| s.shuffle = on);
+            // Primero la cola (y su foto), así quien reciba `Shuffle` ya ve el orden nuevo.
+            self.queue_edited();
+            self.emit(Event::Shuffle(on));
+        } else {
+            self.emit(Event::Shuffle(on));
+        }
+    }
+
+    /// Vuelta a empezar al llegar al final con repetir activo: con aleatorio se vuelve a
+    /// mezclar toda la cola. `None` si no hay nada que repetir.
+    fn wrap_start(&mut self) -> Option<u64> {
+        if self.repeat == RepeatMode::Off || self.queue.len() == 0 {
+            return None;
+        }
+        if self.shuffle && self.queue.len() > 1 {
+            self.shuffle_queue_from(0);
+            self.queue_changed();
+        }
+        self.queue.first_qid()
+    }
+
+    /// Qué pista del pipeline es en directo (conocida solo si ya se preparó).
+    fn is_live(&self, qid: u64) -> bool {
+        let prep = |t: &Arc<TrackInner>| t.prepared.as_ref().is_some_and(|p| p.live);
+        self.cur_track.as_ref().is_some_and(|(q, t)| *q == qid && prep(t))
+            || self.writer.as_ref().is_some_and(|w| w.qid == qid && w.live)
+            || self.preload.as_ref().is_some_and(|w| w.qid == qid && w.live)
+    }
+
+    /// Pista que sigue a `qid` en la reproducción continua según el modo (sin tocar nada).
+    fn peek_next(&self, qid: u64) -> Option<u64> {
+        follow(self.repeat, self.is_live(qid), qid, self.queue.next_after(qid), self.queue.first_qid())
+    }
+
+    /// Como `peek_next`, pero al dar la vuelta con aleatorio reordena la cola: la cadena
+    /// ya encolada pasa al frente y lo demás se mezcla detrás.
+    fn advance(&mut self, qid: u64) -> Option<u64> {
+        if self.repeat == RepeatMode::All
+            && self.shuffle
+            && self.queue.len() > 1
+            && self.queue.next_after(qid).is_none()
+            && self.queue.index_of(qid).is_some()
+        {
+            let anchor = self.cur.filter(|c| self.queue.index_of(*c).is_some()).unwrap_or(qid);
+            let mut st = self.rng;
+            self.queue.reshuffle_wrap(anchor, &mut |n| xorshift(&mut st, n));
+            self.rng = st;
+            self.queue_changed();
+        }
+        self.peek_next(qid)
+    }
+
+    /// `w` es la pista que suena (o la que va a empezar), no una continuación suya: con
+    /// repetir-una la continuación tiene el mismo `qid` pero otra pista preparada.
+    fn writer_is_current(&self, w: &Slot) -> bool {
+        Some(w.qid) == self.cur
+            && match (&self.cur_track, &w.track) {
+                (Some((_, ct)), Some(wt)) => Arc::ptr_eq(ct, wt),
+                (Some(_), None) => w.announced,
+                _ => true,
+            }
+    }
+
+    /// El escritor es una pista de continuación (aún no sonando): otra pista, o la misma
+    /// repetida.
+    fn writer_is_link(&self) -> bool {
+        self.writer
+            .as_ref()
+            .is_some_and(|w| Some(w.qid) != self.cur || (!w.announced && self.cur_track.is_some()))
     }
 
     fn cur_is_live(&self) -> bool {
@@ -665,7 +803,20 @@ impl Worker {
 
     fn next(&mut self) {
         let Some(i) = self.cur.and_then(|q| self.queue.index_of(q)) else { return };
-        match self.queue.qid_at(i + 1) {
+        let cur = self.queue.qid_at(i);
+        let next = self.queue.qid_at(i + 1).or_else(|| {
+            // Al final con repetir activo, «Siguiente» da la vuelta.
+            let cur = cur?;
+            if self.repeat != RepeatMode::Off && self.shuffle && self.queue.len() > 1 {
+                let mut st = self.rng;
+                self.queue.reshuffle_wrap(cur, &mut |n| xorshift(&mut st, n));
+                self.rng = st;
+                self.queue_changed();
+                return self.queue.next_after(cur);
+            }
+            self.wrap_start()
+        });
+        match next {
             Some(q) => {
                 self.unpause();
                 self.start_new(q);
@@ -840,13 +991,15 @@ impl Worker {
     fn gapless_chain_ok(&self, cur: u64) -> bool {
         let mut prev = cur;
         for p in &self.pending {
-            if self.queue.next_after(prev) != Some(p.qid) {
+            if self.peek_next(prev) != Some(p.qid) {
                 return false;
             }
             prev = p.qid;
         }
         match &self.writer {
-            Some(w) if w.qid != prev => self.queue.next_after(prev) == Some(w.qid),
+            Some(w) if w.qid != prev || (!w.announced && self.cur_track.is_some()) => {
+                self.peek_next(prev) == Some(w.qid)
+            }
             _ => true,
         }
     }
@@ -869,7 +1022,7 @@ impl Worker {
             if !self.gapless_chain_ok(cur) {
                 if self.pending.is_empty() {
                     // Aún no hay audio de las siguientes en la salida: basta soltar al escritor.
-                    if self.writer.as_ref().is_some_and(|w| w.qid != cur) {
+                    if self.writer_is_link() {
                         self.writer = None;
                         self.out.clear();
                         self.draining = false;
@@ -884,7 +1037,7 @@ impl Worker {
         if self.tail.is_some_and(|t| self.queue.index_of(t).is_none()) {
             self.tail = self.cur;
         }
-        let expect = self.tail.and_then(|t| self.queue.next_after(t));
+        let expect = self.tail.and_then(|t| self.peek_next(t));
         if self.preload.as_ref().is_some_and(|p| Some(p.qid) != expect) {
             self.preload = None;
         }
@@ -951,7 +1104,7 @@ impl Worker {
             return;
         }
         let Some(w) = self.writer.as_ref() else { return };
-        if Some(w.qid) != self.cur {
+        if !self.writer_is_current(w) {
             return;
         }
         let Some(p) = w.track.as_ref().and_then(|t| t.prepared.as_ref()) else {
@@ -960,16 +1113,18 @@ impl Worker {
         if p.live {
             return;
         }
-        let dur = p.duration;
-        let Some(next) = self.queue.next_after(w.qid) else { return };
+        let (dur, wq) = (p.duration, w.qid);
         let pos = self.position().unwrap_or(Duration::ZERO);
-        if dur.saturating_sub(pos) <= self.cfg.prefetch_lead {
-            self.preload = self.new_slot(next, 1, Duration::ZERO);
+        if dur.saturating_sub(pos) > self.cfg.prefetch_lead {
+            return;
         }
+        let Some(next) = self.advance(wq) else { return };
+        self.preload = self.new_slot(next, 1, Duration::ZERO);
     }
 
     fn start_next_writer(&mut self) -> bool {
-        let Some(next) = self.tail.and_then(|t| self.queue.next_after(t)) else {
+        let tail = self.tail;
+        let Some(next) = tail.and_then(|t| self.advance(t)) else {
             self.draining = true;
             return false;
         };
@@ -1198,6 +1353,33 @@ impl Worker {
             Outcome::Progress
         } else {
             Outcome::Handled
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use RepeatMode::*;
+
+    #[test]
+    fn follow_by_mode() {
+        // (modo, en directo, siguiente en cola, primera) → siguiente continuo
+        assert_eq!(follow(Off, false, 1, Some(2), Some(1)), Some(2));
+        assert_eq!(follow(Off, false, 2, None, Some(1)), None);
+        assert_eq!(follow(All, false, 2, None, Some(1)), Some(1));
+        assert_eq!(follow(All, false, 1, Some(2), Some(1)), Some(2));
+        assert_eq!(follow(One, false, 1, Some(2), Some(1)), Some(1));
+        // Un directo no tiene fin que repetir.
+        assert_eq!(follow(One, true, 1, Some(2), Some(1)), Some(2));
+        assert_eq!(follow(One, true, 2, None, Some(1)), None);
+    }
+
+    #[test]
+    fn xorshift_stays_in_range() {
+        let mut st = 7;
+        for n in 1..50 {
+            assert!(xorshift(&mut st, n) < n);
         }
     }
 }

@@ -131,6 +131,17 @@ pub fn queue_from(songs: &[Song], index: usize) -> Option<(Vec<String>, usize)> 
     Some((ids, start))
 }
 
+/// Órdenes del botón «Aleatorio»: activa el modo y carga las canciones reproducibles
+/// empezando por la `pick`-ésima (módulo su número; el llamante aporta el azar).
+pub fn shuffle_all(songs: &[Song], pick: usize) -> Option<Vec<Command>> {
+    let n = songs.iter().filter(|s| s.playable).count();
+    if n == 0 {
+        return None;
+    }
+    let ids = songs.iter().filter(|s| s.playable).map(|s| play_id(s).to_owned()).collect();
+    Some(vec![Command::SetShuffle(true), Command::Load { queue: ids, start: pick % n }])
+}
+
 /// Comando para reproducir todas las canciones desde el principio.
 pub fn play_all(songs: &[Song]) -> Option<Command> {
     let first = songs.iter().position(|s| s.playable)?;
