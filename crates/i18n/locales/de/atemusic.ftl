@@ -267,3 +267,9 @@ update-error-unexpected = Unerwartete Antwort des Servers
 update-error-cancelled = Abgebrochen
 update-new-version-link = Eine neue Version ist verfügbar. Laden Sie sie von der Seite mit den Releases herunter.
 update-open-release = Release-Seite öffnen
+
+tray-show = atemusic anzeigen
+tray-play = Wiedergabe
+tray-pause = Pause
+tray-update = Auf Version { $version } aktualisieren
+tray-quit = Beenden

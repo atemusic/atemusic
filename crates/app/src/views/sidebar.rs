@@ -408,6 +408,13 @@ impl Sidebar {
         *self.footer.on_update.borrow_mut() = Some(Box::new(f));
     }
 
+    /// Dispara el mismo callback que el botón «Actualizar» (lo usa la bandeja); no hace nada si no hay.
+    pub fn trigger_update(&self) {
+        if let Some(f) = self.footer.on_update.borrow().as_ref() {
+            f();
+        }
+    }
+
     pub fn widget(&self) -> &gtk::ListBox {
         &self.list
     }

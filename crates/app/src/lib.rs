@@ -15,6 +15,7 @@ pub mod mpris_meta;
 pub mod runtime;
 pub mod shutdown;
 pub mod tr;
+pub mod tray;
 pub mod update;
 pub mod user_error;
 pub mod volume_store;

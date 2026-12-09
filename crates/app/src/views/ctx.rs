@@ -41,6 +41,12 @@ pub struct UiCtx {
     station_listeners: Listeners<Option<String>>,
     /// Pide el diálogo «Vuelve a iniciar sesión».
     pub relogin: Rc<dyn Fn()>,
+    /// Icono de la bandeja del sistema (`None` si no hay watcher SNI).
+    pub tray: RefCell<Option<crate::tray::service::TrayHandle>>,
+    /// Versión nueva disponible, conservada entre refrescos del menú de la bandeja.
+    tray_update: RefCell<Option<String>>,
+    /// Último estado enviado: los eventos del motor son frecuentes y solo se refresca si cambia.
+    tray_last: RefCell<Option<crate::tray::model::TrayState>>,
 }
 
 pub type Ctx = Rc<UiCtx>;
@@ -64,7 +70,34 @@ impl UiCtx {
             offline_toasted: Cell::new(false),
             station_listeners: Listeners::default(),
             relogin,
+            tray: RefCell::new(None),
+            tray_update: RefCell::new(None),
+            tray_last: RefCell::new(None),
         })
+    }
+
+    /// Envía a la bandeja la pista actual y la versión nueva (si la hay). No hace nada sin bandeja.
+    pub fn refresh_tray(&self) {
+        let tray = self.tray.borrow();
+        let Some(tray) = tray.as_ref() else { return };
+        let p = self.player.borrow();
+        let has = p.has_track();
+        let state = crate::tray::model::TrayState {
+            title: has.then(|| p.title()),
+            artist: has.then(|| p.artist()).filter(|a| !a.is_empty()),
+            playing: p.is_playing(),
+            update_tag: self.tray_update.borrow().clone(),
+        };
+        if self.tray_last.borrow().as_ref() != Some(&state) {
+            *self.tray_last.borrow_mut() = Some(state.clone());
+            tray.set_state(state);
+        }
+    }
+
+    /// Guarda la versión nueva (o `None`) y refresca el menú de la bandeja.
+    pub fn set_tray_update(&self, tag: Option<&str>) {
+        *self.tray_update.borrow_mut() = tag.map(String::from);
+        self.refresh_tray();
     }
 
     /// Suscribe a los cambios de emisora activa (nombre, o `None` si no hay).

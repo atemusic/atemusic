@@ -267,3 +267,9 @@ update-error-unexpected = Resposta inesperada do servidor
 update-error-cancelled = Cancelado
 update-new-version-link = Está disponível uma nova versão. Transfira-a a partir da página de lançamentos.
 update-open-release = Abrir a página da versão
+
+tray-show = Mostrar o atemusic
+tray-play = Reproduzir
+tray-pause = Pausar
+tray-update = Atualizar para a versão { $version }
+tray-quit = Fechar

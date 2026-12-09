@@ -268,3 +268,9 @@ update-error-unexpected = Unexpected response from the server
 update-error-cancelled = Cancelled
 update-new-version-link = A new version is available. Download it from the releases page.
 update-open-release = Open releases page
+
+tray-show = Show atemusic
+tray-play = Play
+tray-pause = Pause
+tray-update = Update to version { $version }
+tray-quit = Quit

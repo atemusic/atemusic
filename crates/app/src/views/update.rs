@@ -66,9 +66,10 @@ pub fn register(ctx: &Ctx) {
     // Comprobador: los fallos (sin red, 403, JSON raro) se ignoran y se reintenta en el siguiente ciclo.
     let (tx, rx) = async_channel::unbounded::<Option<Release>>();
     {
-        let (sidebar, current) = (sidebar.clone(), current.clone());
+        let (sidebar, current, ctx) = (sidebar.clone(), current.clone(), ctx.clone());
         forward_async(rx, move |release| {
             sidebar.set_update_available(release.as_ref().map(|r| r.tag.as_str()));
+            ctx.set_tray_update(release.as_ref().map(|r| r.tag.as_str()));
             *current.borrow_mut() = release;
         });
     }

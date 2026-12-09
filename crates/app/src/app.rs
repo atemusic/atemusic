@@ -1,6 +1,7 @@
 //! Componente raíz (Relm4): arranque, primer inicio, ventana y apagado.
 use std::fmt;
 use std::rc::Rc;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -14,6 +15,8 @@ use crate::login::{self, LoginMsg};
 use crate::runtime::{BootstrapError, Services};
 use crate::shutdown::{shutdown_shared, ShutdownReport};
 use crate::tr::tr;
+use crate::tray::model::{close_action, CloseAction, TrayCmd};
+use crate::tray::service::TrayHandle;
 use crate::views::onboarding::OnboardingView;
 use crate::views::{register_all, Ctx, Shell, UiCtx};
 use crate::vm::onboarding::Onboarding;
@@ -45,6 +48,12 @@ pub enum Msg {
     /// «Más tarde»: el aviso se cierra y puede volver a pedirse.
     ReloginDismissed,
     CloseRequested,
+    /// «Cerrar» del menú de la bandeja: apagado ordenado, igual que cerrar sin bandeja.
+    Quit,
+    /// Orden del menú o del clic en el icono de la bandeja.
+    Tray(TrayCmd),
+    /// El watcher SNI apareció o desapareció.
+    TrayAvailability(bool),
 }
 
 impl fmt::Debug for Msg {
@@ -60,6 +69,9 @@ impl fmt::Debug for Msg {
             Msg::ShowLogin => "ShowLogin",
             Msg::ReloginDismissed => "ReloginDismissed",
             Msg::CloseRequested => "CloseRequested",
+            Msg::Quit => "Quit",
+            Msg::Tray(_) => "Tray",
+            Msg::TrayAvailability(_) => "TrayAvailability",
         })
     }
 }
@@ -76,6 +88,8 @@ pub struct App {
     dialog_open: bool,
     /// El aviso «Vuelve a iniciar sesión» está en pantalla.
     relogin_prompted: bool,
+    /// Hay un watcher SNI: cerrar la ventana la oculta en vez de salir. Falso hasta que `on_ready` crea la bandeja.
+    tray_available: Arc<AtomicBool>,
 }
 
 fn boot(store: Arc<dyn UserTokenStore>, tx: async_channel::Sender<BootResult>) {
@@ -157,6 +171,7 @@ impl SimpleComponent for App {
             relogin: false,
             dialog_open: false,
             relogin_prompted: false,
+            tray_available: Arc::new(AtomicBool::new(false)),
         };
         ComponentParts { model, widgets: () }
     }
@@ -247,7 +262,19 @@ impl SimpleComponent for App {
                 self.show_login();
             }
             Msg::ReloginDismissed => self.relogin_prompted = false,
-            Msg::CloseRequested => self.close(),
+            Msg::CloseRequested => match close_action(self.tray_available.load(Ordering::Relaxed)) {
+                // Solo se oculta la ventana: el motor y MPRIS siguen en marcha.
+                CloseAction::HideToTray => self.shell.window.set_visible(false),
+                CloseAction::Quit => self.close(),
+            },
+            Msg::Quit => self.close(),
+            Msg::Tray(cmd) => self.on_tray_cmd(cmd),
+            Msg::TrayAvailability(available) => {
+                // Sin bandeja y con la ventana oculta la app quedaría inalcanzable: se muestra.
+                if !available && self.ctx.is_some() && !self.shell.window.is_visible() {
+                    self.shell.window.present();
+                }
+            }
         }
     }
 }
@@ -314,11 +341,69 @@ impl App {
         self.shell.sidebar.connect_logout(move || {
             let _ = s.send(Msg::Logout);
         });
+        self.start_tray(&ctx, sender);
         register_all(&ctx);
         // Tras registrar las páginas: `show_main` selecciona Home, y `Pages::show` solo ejecuta
         // `on_first_show` si la página ya existe.
         self.shell.show_main();
         self.ctx = Some(ctx);
+    }
+
+    /// Crea el icono de la bandeja y lo mantiene al día con el motor y los metadatos.
+    fn start_tray(&self, ctx: &Ctx, sender: &ComponentSender<Self>) {
+        let (cmd_tx, cmd_rx) = async_channel::unbounded::<TrayCmd>();
+        let s = sender.input_sender().clone();
+        bridge::forward_async(cmd_rx, move |c| {
+            let _ = s.send(Msg::Tray(c));
+        });
+        let (avail_tx, avail_rx) = async_channel::unbounded::<bool>();
+        let s = sender.input_sender().clone();
+        bridge::forward_async(avail_rx, move |a| {
+            let _ = s.send(Msg::TrayAvailability(a));
+        });
+        let flag = self.tray_available.clone();
+        let flag_cb = flag.clone();
+        // `spawn` usa `block_on`: se llama desde el hilo de GTK, fuera del runtime.
+        let handle = TrayHandle::spawn(
+            ctx.services.rt.handle(),
+            move |c| {
+                let _ = cmd_tx.try_send(c);
+            },
+            move |a| {
+                flag_cb.store(a, Ordering::Relaxed);
+                let _ = avail_tx.try_send(a);
+            },
+        );
+        flag.store(handle.is_some(), Ordering::Relaxed);
+        if handle.is_none() {
+            return;
+        }
+        *ctx.tray.borrow_mut() = handle;
+        let c = ctx.clone();
+        ctx.on_engine_event(move |_| c.refresh_tray());
+        let c = ctx.clone();
+        ctx.on_meta(move |_| c.refresh_tray());
+        ctx.refresh_tray();
+    }
+
+    fn on_tray_cmd(&mut self, cmd: TrayCmd) {
+        let w = &self.shell.window;
+        match cmd {
+            TrayCmd::Show => w.present(),
+            TrayCmd::Toggle if w.is_visible() => w.set_visible(false),
+            TrayCmd::Toggle => w.present(),
+            TrayCmd::TogglePause => {
+                if let Some(ctx) = &self.ctx {
+                    ctx.send(player::engine::Command::TogglePause);
+                }
+            }
+            // No instala: muestra la ventana y deja que el usuario confirme en el flujo de la barra lateral.
+            TrayCmd::Update => {
+                w.present();
+                self.shell.sidebar.trigger_update();
+            }
+            TrayCmd::Quit => self.close(),
+        }
     }
 
     fn close(&mut self) {

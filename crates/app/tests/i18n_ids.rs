@@ -33,10 +33,10 @@ fn literals_after<'a>(src: &'a str, needle: &str) -> Vec<&'a str> {
 }
 
 fn is_zone_id(s: &str) -> bool {
-    const ZONES: [&str; 23] = [
+    const ZONES: [&str; 24] = [
         "sidebar-", "player-", "podcast-", "radio-", "station-", "action-", "error-", "login-",
         "language-", "date-", "month-short-", "browse-", "picker-", "home-", "boot-", "common-", "kind-",
-        "library-", "queue-", "recent-", "search-", "detail-", "pages-",
+        "library-", "queue-", "recent-", "search-", "detail-", "pages-", "tray-",
     ];
     // Claves internas de GObject que no son ids de texto.
     if s == "podcast-page" {

@@ -277,3 +277,9 @@ update-error-unexpected = Неожиданный ответ сервера
 update-error-cancelled = Отменено
 update-new-version-link = Доступна новая версия. Скачайте её на странице релизов.
 update-open-release = Открыть страницу релиза
+
+tray-show = Показать atemusic
+tray-play = Воспроизвести
+tray-pause = Пауза
+tray-update = Обновить до версии { $version }
+tray-quit = Закрыть
