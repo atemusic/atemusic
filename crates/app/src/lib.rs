@@ -8,6 +8,7 @@ pub mod bridge;
 pub mod build_info;
 pub mod desktop_install;
 pub mod language_store;
+pub mod renderer_store;
 pub mod listeners;
 pub mod login;
 pub mod measure;

@@ -94,6 +94,10 @@ fn refresh_caches(home: &Path) {
 fn main() {
     let argv: Vec<String> = std::env::args().collect();
     let no_keyring = argv.iter().any(|a| a == "--no-keyring");
+    // El renderer se fija antes de cualquier hilo (--measure lanza uno) y de GTK.
+    if let Some(h) = std::env::var_os("HOME") {
+        app::renderer_store::apply_at_startup(Path::new(&h));
+    }
     if let Some(i) = argv.iter().position(|a| a == "--measure") {
         match argv.get(i + 1).and_then(|v| v.parse::<u64>().ok()) {
             Some(secs) if secs > 0 => start_measure(secs),

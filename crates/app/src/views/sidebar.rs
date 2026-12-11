@@ -166,6 +166,7 @@ struct UserFooter {
     on_logout: Callback,
     on_about: Callback,
     on_language: Callback,
+    on_renderer: Callback,
     on_update: Callback,
     update_dot: gtk::Box,
     update_button: gtk::Button,
@@ -190,6 +191,7 @@ impl UserFooter {
         let on_logout: Callback = Rc::default();
         let on_about: Callback = Rc::default();
         let on_language: Callback = Rc::default();
+        let on_renderer: Callback = Rc::default();
         let on_update: Callback = Rc::default();
         let popover = gtk::Popover::new();
         let menu = gtk::Box::builder().orientation(gtk::Orientation::Vertical).build();
@@ -205,7 +207,7 @@ impl UserFooter {
             });
         }
         menu.append(&update_button);
-        for (label, handler) in [(tr("sidebar-about"), on_about.clone()), (tr("language-menu"), on_language.clone()), (tr("sidebar-sign-out"), on_logout.clone())] {
+        for (label, handler) in [(tr("sidebar-about"), on_about.clone()), (tr("language-menu"), on_language.clone()), (tr("renderer-menu"), on_renderer.clone()), (tr("sidebar-sign-out"), on_logout.clone())] {
             let b = gtk::Button::builder().label(label).css_classes(["flat"]).build();
             let pop = popover.clone();
             b.connect_clicked(move |_| {
@@ -222,7 +224,7 @@ impl UserFooter {
         button.set_margin_end(6);
         button.set_margin_top(6);
         button.set_margin_bottom(6);
-        let f = UserFooter { button, avatar, name, handle, on_logout, on_about, on_language, on_update, update_dot, update_button };
+        let f = UserFooter { button, avatar, name, handle, on_logout, on_about, on_language, on_renderer, on_update, update_dot, update_button };
         f.set_profile(None);
         f
     }
@@ -397,6 +399,10 @@ impl Sidebar {
 
     pub fn connect_language(&self, f: impl Fn() + 'static) {
         *self.footer.on_language.borrow_mut() = Some(Box::new(f));
+    }
+
+    pub fn connect_renderer(&self, f: impl Fn() + 'static) {
+        *self.footer.on_renderer.borrow_mut() = Some(Box::new(f));
     }
 
     /// `Some(versión)`: punto rojo y entrada «Actualizar a la versión X»; `None`: los oculta.

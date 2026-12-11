@@ -48,7 +48,7 @@ pub fn startup_language(home: &Path) -> Lang {
     )
 }
 
-fn write_atomic(path: &Path, content: &str) {
+pub(crate) fn write_atomic(path: &Path, content: &str) {
     let _ = try_write(path, content);
 }
 

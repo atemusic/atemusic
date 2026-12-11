@@ -254,6 +254,14 @@ language-dialog-body = Choose the interface language.
 language-cancel = Cancel
 language-apply = Apply
 language-restart-toast = The language will change when you restart atemusic
+renderer-menu = Rendering
+renderer-dialog-heading = Rendering
+renderer-dialog-body = GPU is the default. Cairo uses less memory but may be slower on large screens.
+renderer-gpu = GPU (default)
+renderer-cairo = Cairo (less memory)
+renderer-cancel = Cancel
+renderer-apply = Apply
+renderer-restart-toast = Rendering will change when you restart atemusic
 
 install-done = atemusic has been added to the applications menu.
 install-not-appimage = --install only works from the AppImage. If you built atemusic yourself, use packaging/install.sh.

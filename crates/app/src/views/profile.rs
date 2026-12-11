@@ -25,6 +25,9 @@ pub fn register(ctx: &Ctx) {
     let lang_ctx = ctx.clone();
     sidebar.connect_language(move || super::language::open(&lang_ctx));
 
+    let renderer_ctx = ctx.clone();
+    sidebar.connect_renderer(move || super::renderer::open(&renderer_ctx));
+
     let (tx, rx) = async_channel::unbounded::<Option<library::UserProfile>>();
     {
         let (ctx, sidebar) = (ctx.clone(), sidebar.clone());

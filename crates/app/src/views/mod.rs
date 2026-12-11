@@ -29,6 +29,7 @@ pub mod podcast_detail;
 pub mod podcasts;
 pub mod queue;
 pub mod radio;
+pub mod renderer;
 pub mod recent;
 pub mod search;
 pub mod shell;
