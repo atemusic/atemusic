@@ -437,6 +437,9 @@ fn snapshot_exposes_stable_qids() {
     assert_eq!(s.current_qid, Some(s.queue_qids[0]));
     let qa = s.queue_qids[0];
     h.send(Command::PlayNext("c".into()));
+    // El motor atiende el comando al salir del `write` bloqueado: sin holgura puede quedar
+    // bloqueado antes de leerlo (carrera con los 5 000 frames iniciales).
+    h.set_allowance(u64::MAX);
     h.wait("QueueChanged", |e| matches!(e, Event::QueueChanged(q) if q.len() == 3));
     let s = h.handle.snapshot();
     assert_eq!(s.queue, ["a", "c", "b"]);
